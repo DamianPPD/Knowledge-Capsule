@@ -1,0 +1,17 @@
+{
+  "name": "Organizing digital photographs",
+  "createdAt": 1768003200000,
+  "userLastMessagedAt": 1768003201000,
+  "assistantLastMessagedAt": 1768003202000,
+  "messages": [
+    {
+      "role": "user",
+      "content": "How can I name photo folders consistently?"
+    },
+    {
+      "role": "assistant",
+      "model": "demo-model-a",
+      "content": "Use a date and a short description, for example `2026-01-15-nature-walk`. Keep originals and edited versions in separate folders."
+    }
+  ]
+}

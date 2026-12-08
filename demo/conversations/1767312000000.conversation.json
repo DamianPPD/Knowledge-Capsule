@@ -1,0 +1,17 @@
+{
+  "name": "Python: read a JSON file",
+  "createdAt": 1767312000000,
+  "userLastMessagedAt": 1767312001000,
+  "assistantLastMessagedAt": 1767312002000,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Show a Python example for reading JSON."
+    },
+    {
+      "role": "assistant",
+      "model": "demo-model-b",
+      "content": "## Example\n\n```python\nimport json\nfrom pathlib import Path\n\ndata = json.loads(Path(\"example.json\").read_text(encoding=\"utf-8\"))\nprint(data)\n```\n\nHandle invalid JSON with `json.JSONDecodeError` and missing files with `FileNotFoundError`."
+    }
+  ]
+}

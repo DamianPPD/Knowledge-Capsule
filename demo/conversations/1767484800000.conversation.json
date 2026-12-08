@@ -1,0 +1,17 @@
+{
+  "name": "Offline reading library",
+  "createdAt": 1767484800000,
+  "userLastMessagedAt": 1767484801000,
+  "assistantLastMessagedAt": 1767484802000,
+  "messages": [
+    {
+      "role": "user",
+      "content": "How should I organize an offline reference library?"
+    },
+    {
+      "role": "assistant",
+      "model": "demo-model-b",
+      "content": "## Suggested folders\n\n- Manuals\n- Reference books\n- Maps\n- Notes\n\nUse descriptive filenames and keep a separate backup. Check that important files actually open without a network connection."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Basic bicycle maintenance",
+  "createdAt": 1767571200000,
+  "userLastMessagedAt": 1767571201000,
+  "assistantLastMessagedAt": 1767571202000,
+  "messages": [
+    {
+      "role": "user",
+      "content": "What should I inspect before a bicycle ride?"
+    },
+    {
+      "role": "assistant",
+      "model": "demo-model-c",
+      "content": "Check tire pressure, brake function, wheel attachment and chain condition.\n\n| Check | When |\n|---|---|\n| Brakes | Before riding |\n| Tires | Before riding |\n| Chain | Regularly |\n\nFollow the bicycle manufacturer’s instructions."
+    }
+  ]
+}

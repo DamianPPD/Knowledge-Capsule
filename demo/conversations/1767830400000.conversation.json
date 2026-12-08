@@ -1,0 +1,17 @@
+{
+  "name": "Weather and clouds",
+  "createdAt": 1767830400000,
+  "userLastMessagedAt": 1767830401000,
+  "assistantLastMessagedAt": 1767830402000,
+  "messages": [
+    {
+      "role": "user",
+      "content": "What are common cloud types?"
+    },
+    {
+      "role": "assistant",
+      "model": "demo-model-c",
+      "content": "Cirrus are high, thin clouds; cumulus often look like individual heaps; stratus form layers. Cloud type alone is not a reliable weather forecast."
+    }
+  ]
+}

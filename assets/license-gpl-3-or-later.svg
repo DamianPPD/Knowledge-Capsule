@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="24" viewBox="0 0 176 24" role="img" aria-labelledby="title">
+  <title id="title">License: GPL-3.0-or-later</title>
+  <defs>
+    <clipPath id="corners"><rect width="176" height="24" rx="4"/></clipPath>
+  </defs>
+  <g clip-path="url(#corners)">
+    <rect width="58" height="24" fill="#263541"/>
+    <rect x="58" width="118" height="24" fill="#216e5d"/>
+  </g>
+  <g fill="#fff" font-family="system-ui,sans-serif" font-size="12" text-anchor="middle">
+    <text x="29" y="16">license</text>
+    <text x="117" y="16">GPL-3.0-or-later</text>
+  </g>
+</svg>

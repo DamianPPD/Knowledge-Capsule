@@ -1,0 +1,17 @@
+{
+  "name": "Battery energy calculation",
+  "createdAt": 1767657600000,
+  "userLastMessagedAt": 1767657601000,
+  "assistantLastMessagedAt": 1767657602000,
+  "messages": [
+    {
+      "role": "user",
+      "content": "How much energy does a 12 V 20 Ah battery nominally store?"
+    },
+    {
+      "role": "assistant",
+      "model": "demo-model-a",
+      "content": "Nominal energy = voltage × capacity.\n\n**12 V × 20 Ah = 240 Wh.**\n\nActual usable energy depends on battery chemistry, discharge rate, temperature and system losses."
+    }
+  ]
+}

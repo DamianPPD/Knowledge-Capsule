@@ -1,0 +1,17 @@
+{
+  "name": "Writing a Markdown document",
+  "createdAt": 1767916800000,
+  "userLastMessagedAt": 1767916801000,
+  "assistantLastMessagedAt": 1767916802000,
+  "messages": [
+    {
+      "role": "user",
+      "content": "What can Markdown do?"
+    },
+    {
+      "role": "assistant",
+      "model": "demo-model-b",
+      "content": "## Markdown basics\n\n**Bold**, *italic*, `inline code`, lists and tables can be expressed in plain text.\n\n```text\n# Heading\n- Item one\n- Item two\n```\n\nA compatible viewer displays the formatting."
+    }
+  ]
+}

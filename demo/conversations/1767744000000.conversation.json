@@ -1,0 +1,17 @@
+{
+  "name": "Planowanie nauki",
+  "createdAt": 1767744000000,
+  "userLastMessagedAt": 1767744001000,
+  "assistantLastMessagedAt": 1767744002000,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Jak zaplanować naukę nowego języka?"
+    },
+    {
+      "role": "assistant",
+      "model": "demo-model-b",
+      "content": "## Prosty plan\n\n1. Ustal cel na tydzień.\n2. Ćwicz słownictwo przez 15 minut dziennie.\n3. Powtarzaj materiał w odstępach czasu.\n\n**Regularność** jest ważniejsza niż długość pojedynczej sesji."
+    }
+  ]
+}

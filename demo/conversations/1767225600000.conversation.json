@@ -1,0 +1,17 @@
+{
+  "name": "Understanding a compass",
+  "createdAt": 1767225600000,
+  "userLastMessagedAt": 1767225601000,
+  "assistantLastMessagedAt": 1767225602000,
+  "messages": [
+    {
+      "role": "user",
+      "content": "How does a magnetic compass work?"
+    },
+    {
+      "role": "assistant",
+      "model": "demo-model-a",
+      "content": "## Magnetic compass\n\nA compass needle aligns with the horizontal component of Earth’s magnetic field. Magnetic north differs from geographic north by **declination**.\n\n| Part | Purpose |\n|---|---|\n| Needle | Aligns with the field |\n| Dial | Shows direction in degrees |\n| Housing | Protects the needle |\n\n### Practical tip\nKeep the compass away from steel objects and electrical equipment."
+    }
+  ]
+}

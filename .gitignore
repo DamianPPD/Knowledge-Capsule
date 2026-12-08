@@ -1,0 +1,15 @@
+# Never commit real chat archives or local settings.
+/backups/
+/Knowledge-Capsule-Data/
+/Kopie rozmow/
+**/Knowledge-Capsule-Archive.html
+**/CZYTAJ_ROZMOWY.html
+**/archive-report.txt
+**/settings.json
+**/KAPSULA_NOTATKI.json
+*.conversation.json
+!demo/conversations/*.conversation.json
+__pycache__/
+*.pyc
+*.tmp
+.incomplete-*/

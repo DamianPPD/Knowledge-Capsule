@@ -1,0 +1,17 @@
+{
+  "name": "Planning a weekend project",
+  "createdAt": 1767398400000,
+  "userLastMessagedAt": 1767398401000,
+  "assistantLastMessagedAt": 1767398402000,
+  "messages": [
+    {
+      "role": "user",
+      "content": "How can I organize a small project?"
+    },
+    {
+      "role": "assistant",
+      "model": "demo-model-a",
+      "content": "## Project checklist\n\n- Define the goal.\n- List materials and tools.\n- Break the work into small tasks.\n- Test the result and record what changed.\n\nKeep a short note after each session."
+    }
+  ]
+}
