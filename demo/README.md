@@ -1,7 +1,7 @@
-# Fictional demo / Fikcyjne DEMO
+# Demo Knowledge Capsule 2.0.0
 
-[Live demo / Demo online](https://damianppd.github.io/Knowledge-Capsule/demo/Demo.html) · [Example annotations / Przykładowe notatki](Demo-notes.json) · [Conversation files / Pliki rozmów](conversations/) · [English README](../README.md) · [Polski README](../README_PL.md)
+[Otwórz demo / Open the demo](https://damianppd.github.io/Knowledge-Capsule/demo/Demo.html) · [Fikcyjne notatki / Fictional notes](Demo-notes.json) · [Rozmowy / Conversations](conversations) · [PL](../README_PL.md) · [EN](../README.md)
 
-Open `Demo.html`. All ten conversations were written specifically for this demonstration, with fictitious model labels, dates and identifiers. No real LM Studio chats are included. Import `Demo-notes.json` through the notes backup panel if you want example notes and favorites. The individual JSON files can be imported in the clean reader to test manual viewing. Do not mix demo annotations with your real archive.
+`Demo.html` pokazuje dziesięć fikcyjnych rozmów w czytniku 2.0.0. Wypróbuj wyszukiwanie i motywy. Możesz zaimportować demonstracyjne notatki. Jeżeli chcesz sprawdzić pobranie oryginalnego JSON, wczytaj jeden z plików z `conversations` w czystym czytniku.
 
-Otwórz `Demo.html`. Wszystkie dziesięć rozmów, nazwy modeli i identyfikatory są fikcyjne. Opcjonalnie zaimportuj `Demo-notes.json` w panelu kopii notatek w DEMO. Pliki z `conversations` służą do testowania ręcznego importu.
+`Demo.html` shows ten fictional conversations in the 2.0.0 reader. Explore search and themes, then try importing the demo notes. To test original JSON downloads, load one of the files from `conversations` in the clean reader.

@@ -1,56 +1,68 @@
+<p align="center"><img src="assets/release-banner-pl.png" alt="Kapsuła Wiedzy — lokalna biblioteka rozmów AI" width="100%"></p>
+
 <p align="center">
-  <img src="assets/knowledge-capsule-logo.png" width="128" alt="Logo Kapsuły Wiedzy">
+  <img src="assets/release-badge-1.svg" alt="Release: 2.0.0">
+  <img src="assets/release-badge-2.svg" alt="Plugin: 1.0.0">
+  <img src="assets/release-badge-3.svg" alt="GPL: 3.0-or-later">
+  <img src="assets/release-badge-4.svg" alt="Reader: Offline">
+  <img src="assets/release-badge-5.svg" alt="UI: PL / EN">
 </p>
 
-# Kapsuła Wiedzy
+# Kapsuła Wiedzy 2.0.0
 
-**Archiwum rozmów AI z LM Studio · 100% offline · 2.0 Beta 9**
+Lokalna biblioteka rozmów LM Studio. **Czytnik HTML offline 2.0.0** otwiera wskazane pliki i kopie. **Wtyczka LM Studio 1.0.0** na Windows pozwala przeglądać bieżące rozmowy, porównywać wersje i tworzyć ręczne kopie zapasowe.
 
-[![Licencja: GPL-3.0-or-later](assets/license-gpl-3-or-later.svg)](LICENSE)
+[English](README.md) · [Fikcyjne demo](https://damianppd.github.io/Knowledge-Capsule/demo/Demo.html) · [Historia zmian](CHANGELOG.md) · [Licencja](LICENSE)
 
-[Pobierz Beta 9 ZIP](https://github.com/DamianPPD/Knowledge-Capsule/releases/download/v2.0.0-beta.9/Knowledge-Capsule-2.0-beta9-public.zip) · [Otwórz demo online](https://damianppd.github.io/Knowledge-Capsule/demo/Demo.html) · [English](README.md) · [Pełna instrukcja](docs/Instrukcja-PL.md) · [Historia zmian](CHANGELOG.md)
+## Pobieranie
 
-Przenośny czytnik HTML rozmów zapisanych w LM Studio. Umożliwia ich przeglądanie, wyszukiwanie, porządkowanie i eksport bez uruchamiania modelu AI. Opcjonalny menedżer kopii na Windows tworzy datowane kopie i oddzielny prywatny czytnik.
+| Plik | Zastosowanie |
+| --- | --- |
+| [Knowledge-Capsule-2.0.0.html](https://github.com/DamianPPD/Knowledge-Capsule/releases/download/v2.0.0/Knowledge-Capsule-2.0.0.html) | Jeden samodzielny plik HTML |
+| [Knowledge-Capsule-2.0.0.zip](https://github.com/DamianPPD/Knowledge-Capsule/releases/download/v2.0.0/Knowledge-Capsule-2.0.0.zip) | Czytnik, demo i dokumentacja |
+| [Knowledge-Capsule-Plugin-1.0.0.zip](https://github.com/DamianPPD/Knowledge-Capsule/releases/download/v2.0.0/Knowledge-Capsule-Plugin-1.0.0.zip) | Kod wtyczki, instalacja i automaty Windows |
+| [SHA256SUMS.txt](https://github.com/DamianPPD/Knowledge-Capsule/releases/download/v2.0.0/SHA256SUMS.txt) | Sumy SHA-256 trzech plików |
 
-![Jasny motyw i demonstracyjne rozmowy](screenshots/04-light-pl.png)
+[Strona LM Studio Hub](https://lmstudio.ai/damianppd/knowledge-capsule) będzie dostępna po osobnej publikacji w Hub.
 
-[Ekran powitalny](screenshots/01-welcome-en.png) · [Widok rozmowy](screenshots/02-demo-en.png) · [Wyniki wyszukiwania](screenshots/03-search-en.png) · [Wbudowana pomoc](screenshots/05-help-pl.png)
+## Pierwsze kroki
 
-## Pierwsze uruchomienie
+**Czytnik offline:** pobierz samodzielny HTML, otwórz go w aktualnej przeglądarce Edge lub Chrome i wskaż pliki rozmów lub folder kopii. Do czytania wskazanych danych nie potrzebujesz LM Studio ani serwera.
 
-1. Rozpakuj ZIP do dowolnego folderu.
-2. Otwórz `Knowledge-Capsule.html` w aktualnym Edge lub Chrome i wybierz PL w prawym górnym rogu.
-3. Kliknij „Rozmowy LM Studio” i wybierz folder zawierający pliki `.conversation.json`. Typową lokalizacją na Windows jest `%USERPROFILE%\.lmstudio\conversations`; jeśli korzystasz z innego katalogu, wskaż go ręcznie.
-4. Możesz też wybrać pojedyncze pliki JSON albo otworzyć [demo](demo/README.md) z dziesięcioma fikcyjnymi rozmowami.
+**Wtyczka LM Studio:** zainstaluj wtyczkę na Windows i zatwierdź dostęp do wybranych folderów. Kolejne kroki opisuje [instrukcja instalacji i obsługi](docs/Instrukcja-PL.md). Kopie powstają wyłącznie na Twoje polecenie.
 
-Sam czytnik nie potrzebuje Pythona, aktywnego LM Studio ani internetu. Import ręczny nie modyfikuje źródła i nie zapisuje rozmów na stałe w HTML.
+## Porównanie wersji
 
-## Automatyczne kopie (Windows)
+| Funkcja | Wtyczka LM Studio 1.0.0 | Czytnik HTML 2.0.0 |
+| --- | --- | --- |
+| Źródła | Aktualne rozmowy, datowane kopie, ręcznie wybrane pliki i foldery, przeciąganie | Ręcznie wybrane pliki, foldery i datowane kopie, przeciąganie |
+| Archiwum | Ręczne kopie z weryfikacją bajtów, wykrywanie identycznych zestawów, przyrostowy indeks SQLite, historia wersji | Otwieranie istniejących kopii i wybór zapisanej wersji |
+| Czytanie i eksport | Wyszukiwanie z nawigacją, druk/PDF, TXT i Markdown, pobranie oryginalnego JSON wybranej wersji | Te same narzędzia czytania i eksportu. Oryginalny JSON wymaga wczytania pliku lub folderu kopii. |
+| Organizacja | Ulubione, ukrywanie, własne tytuły, notatki, kategorie, zakreślenia, pozycja czytania oraz eksport i import metadanych | Adnotacje i preferencje w przeglądarce, eksport i import |
+| Interfejs | PL/EN, cztery motywy, rozmiar tekstu, skala interfejsu i regulowana szerokość panelu | Te same ustawienia wyglądu |
 
-Wymagany Python 3.10+ (bez dodatkowych bibliotek). Uruchom `Archive-Manager.cmd`, wybierz 6 w celu zmiany języka, 3 i 4 do konfiguracji folderów. Zamknij LM Studio, wybierz 1 i potwierdź. Po udanej kopii wybierz 2, aby otworzyć prywatny czytnik. Opcja 5 odbudowuje go z istniejących kopii po aktualizacji programu.
+Zobacz [instrukcję instalacji i obsługi](docs/Instrukcja-PL.md). Zaakceptowaną bazę sprawdzono natywnie na Windows. [Wyniki Windows i regresji wydania](docs/RELEASE-VERIFICATION.md)
 
-Dane domyślnie trafiają do `Knowledge-Capsule-Data` w katalogu użytkownika, poza folderem programu. Możesz wskazać inny dysk. Wewnątrz powstają `backups`, `Knowledge-Capsule-Archive.html` i `archive-report.txt`. Czysty plik programu nie jest nadpisywany. Każda kopia obejmuje zwykłe pliki wskazanego katalogu; dowiązania i punkty ponownej analizy są pomijane. Identyczne JSON-y zajmują w czytniku tylko jedną kopię dokumentu, a zmienione wersje pozostają dostępne.
+## Galeria interfejsu
 
-## Najważniejsze funkcje
+### Wtyczka LM Studio
 
-- PL/EN, cztery motywy, skala interfejsu, regulacja szerokości listy i rozmiaru tekstu.
-- Import rozmów lub datowanych kopii, wyszukiwanie z licznikiem i strzałkami.
-- Ulubione, ukrywanie, własne tytuły, notatki, zakreślenia i pamięć pozycji czytania.
-- Eksport TXT/MD, druk lub zapis PDF z przeglądarki.
-- Eksport i import notatek oraz podgląd oryginalnego JSON.
+![Interfejs wtyczki z fikcyjnymi rozmowami](screenshots/plugin.png)
 
-## Prywatność i ograniczenia
+### Samodzielny czytnik HTML
 
-Nie publikuj prywatnego czytnika, kopii, notatek, raportów ani konfiguracji. Prywatny HTML zawiera pełne źródłowe JSON-y, również dane niewidoczne w widoku rozmowy. Menedżer odrzuca folder danych wewnątrz katalogu programu i wykrytego repozytorium Git. To zabezpieczenie nie zastępuje kontroli plików przed publikacją. Program nie wysyła automatycznie danych do internetu; kliknięcie zewnętrznego linku może otworzyć połączenie. Nie odtwarza załączników ani nie sprawdza poprawności odpowiedzi AI. Format rozmów może zmienić się w nowszej wersji LM Studio. Przed przeniesieniem programu wyeksportuj własne adnotacje; pamięć przeglądarki dla plików lokalnych może działać różnie. Duże archiwa zwiększają rozmiar HTML i zużycie pamięci.
+![Czytnik HTML z fikcyjnymi rozmowami](screenshots/offline-html.png)
 
-## Status wersji beta
+### Motyw jasny
 
-Sprawdzono działanie menedżera kopii i interfejsu przeglądarkowego na fikcyjnych danych. Do weryfikacji na Windows pozostają launcher CMD, systemowe okno wyboru folderu i pamięć przeglądarki dla plików lokalnych. Zobacz [raport z testów](docs/TEST-REPORT.md).
+| Wtyczka LM Studio | Czytnik HTML offline |
+| --- | --- |
+| [![Wtyczka w jasnym motywie](screenshots/plugin-jasny.png)](screenshots/plugin-jasny.png) | [![Czytnik w jasnym motywie](screenshots/offline-jasny.png)](screenshots/offline-jasny.png) |
 
-## Autorstwo i licencja
+To rzeczywiste zrzuty interfejsów z Chromium na danych fikcyjnych. Zrzut wtyczki przedstawia jej lokalny czytnik uruchomiony w teście.
 
-**Damian (DamianPPD)** odpowiada za pomysł, koncepcję, kierunek rozwoju i testy użytkowe. **ChatGPT** wspierał projektowanie interfejsu, implementację i rozwój funkcji. Kapsuła Wiedzy jest niezależnym projektem społecznościowym.
+## Dane, kompatybilność i licencja
 
-Kod źródłowy i dokumentacja są dostępne na licencji [GNU GPL w wersji 3 lub nowszej](LICENSE). Copyright (C) 2026 DamianPPD, w zakresie przysługujących praw.
+[Prywatność](docs/PRIVACY.md) · [Wymagania i ograniczenia](docs/REQUIREMENTS.md) · [Przenoszenie kopii z Beta 9](docs/LEGACY-ARCHIVE.md). Menedżer Pythona jest dostępny w dotychczasowym [wydaniu Beta 9](https://github.com/DamianPPD/Knowledge-Capsule/releases/tag/v2.0.0-beta.9).
 
-Logo DAMIAN i identyfikację graficzną Knowledge Capsule obejmują odrębne [zasady marki](BRANDING.md). Licencja GPL nie udziela praw do znaków marki. Zobacz [przegląd komponentów zewnętrznych](docs/THIRD-PARTY-NOTICES.md).
+**Copyright (C) 2026 DamianPPD.** Licencja [GPL-3.0-or-later](LICENSE). [Autorstwo](CREDITS.md) · [Zasady marki](BRANDING.md) · [Komponenty zewnętrzne](docs/THIRD-PARTY-NOTICES.md)

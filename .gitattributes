@@ -1,0 +1,4 @@
+Knowledge-Capsule.html -text
+demo/Demo.html -text
+plugin/** -text
+plugin/*.cmd whitespace=cr-at-eol

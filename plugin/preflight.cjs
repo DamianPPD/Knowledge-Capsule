@@ -1,0 +1,72 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Run in a freshly extracted source directory, before lms dev/push.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const expected={
+  "BRANDING.md": "fd95ba108da8e25cc9006b2effb2c831c79587ea891ed265f6ea0f5108ed6814",
+  "CREDITS.md": "73a0f6f8ccf6dd19a618a0d9070ffa0e3c6faf6b7f44ef04d7f110bf1be8ffc3",
+  "DIAGNOSTYKA-WINDOWS.cmd": "095407e56011538b4c17983d9990b27e79a6198e58d7fa71551c1488d2d53c7b",
+  "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+  "README.md": "cdaa7a3163c96094b37ed22c58454a001e160c223cb3fff217a6d0abf154e79e",
+  "TEST-WINDOWS.cmd": "86ec7f4db62d653ecd70b81d87c749d2d123c7a3da661b8a77ec5a276a1ca88e",
+  "TESTOWANIE-WINDOWS.md": "ff2c78b730a857fc03bde91440d04ac5bebe182202034eae928f43400ef3c04f",
+  "diagnostics/archive.js": "00bf13509900656fb2fcd85be2cfe7b1ad6cd5fec893b808abf2682ef146c0eb",
+  "diagnostics/archiveTrace.js": "5d583046f86650d42e545c0a3d453fa8963020498141a280ad63e6dfa839c156",
+  "diagnostics/history.cjs": "9bd4deda8b838494f31e1602e64da9483c4001ce4be6adf41ef8b5b677b7ab1e",
+  "diagnostics/run.cjs": "a96d7f202694ecf0c198a204d5975cf710ccea077e401c4e58f3c20932feac78",
+  "diagnostics/zip.cjs": "84726b97943cae8e011f50676471c6d246e8e7033de4e1c83fc7d81408325abd",
+  "logo.png": "eb68526b6d8aaf4c77c9aea1f0004288d6a238b20c6a17a4cafe46ebcbeb2d75",
+  "manifest.json": "9c57f28b776045a43d568fff10f1e067d2d99097cb64c61c280d65cb66a69a88",
+  "package-lock.json": "877571240f0cbdbd34e0b84cdaf84d7cd523d5ba5389c65cb10025cfd9766296",
+  "package.json": "de108906e7d948220d68b1dff9119c90a6df7432471955092fcdd12b7283548e",
+  "reader.html": "5ddf57d52e2c736ac48b325adb8becd4febc23dbba6c6c3cb3c9e8f405232fae",
+  "src/activeReader.ts": "1a05ea6bba3eb4e39753cc44f1719c630967a85dd1858c92901f4f52e678e81d",
+  "src/archive.ts": "db6a127bd1ffcfb9cd96b2784d4e1e2dd440d91108dcdc9b723840d6d9a2fe37",
+  "src/archiveTrace.ts": "5597445eb91ee56f3c4b01f8cc4f2cf53fd4828e285913883f96d8ce7c4c2e64",
+  "src/catalog.ts": "6a50f840d22ced0b116f299673657343a2901b704ccf289386d02d8d8033d29c",
+  "src/config.ts": "c394b55893fe2e81b54ab8ce0205de89f0c6180573af09ef709f77ed91d961ea",
+  "src/exportText.ts": "3ddd5a69afb8491ef6c8f20683b67960c9028b50b54572a8ab2f453ca8ab2987",
+  "src/identity.ts": "9be9ff92bb1dbcc55bd50c90adf782b47874b18b8b8100aad3adea22fe1df6b4",
+  "src/index.ts": "413d8b1f1937835fb096ae6846fceded712fd4ad7b4182508878aa3cfac2e3ec",
+  "src/launch.ts": "14da9bab08756bb72b5cae50159f4489875741d39c7a548185b64993396a6972",
+  "src/libraryTypes.ts": "dd73949e219187032a0fd6da75b7db17d36ea4195c0a6925bb8e1b18caa91c09",
+  "src/localHttp.ts": "3269c7de82c8857fa75ab6f603fcdca6caec396d43e70dccacf5e0f1bf49fcab",
+  "src/localReader.ts": "5852d327de8c2b8bc96d67c408dd094978b9d1d9088104d401ca71d89d2d2e5e",
+  "src/localSettings.ts": "fb3494e115d58d361128735e543b030935e05244599fc4acb994f67b35850944",
+  "src/manualLibrary.ts": "87645f9ef995e24bec93818c855f888e3a77cebd22dd5ea941c612a04ec07272",
+  "src/metadata.ts": "6d278780d6b36d3b37cd733fe5ef26653b01f76669c853cd04ce21a2b888d13a",
+  "src/originalFile.ts": "e12e525e17426e16bc38f8e79e651954bf2ece4987eb7c32638cf8fe95d85f82",
+  "src/preferences.ts": "9d7c4b72ddaad689c352dc0cc0dcdafce0464e34bd0a8caf264eed2683c91b9d",
+  "src/reader.ts": "cd70de85ed589d18c130e62b7d43a88574c193da4741c1746bca0699437c4c9a",
+  "src/settingsPage.ts": "4dd7cb6ee3c2299c8ea29c323dc4c26ad5d7791242913cd658d5e760c1bd6424",
+  "src/toolsProvider.ts": "9e89a3799c9a50449c3222865ec0d91330af231ca0eeb3b96dda0904e5f92e21",
+  "src/version.ts": "b7bddc6f227472bbe2279a2839862d1363c1df750e8c95fa8418945b777bd3f2",
+  "tests/archive-benchmark.cjs": "839a6d51725c185adb67f546b5629105afe339a00be50de7113a6544d485249e",
+  "tests/benchmark.cjs": "449116d45f3f27b34d54ff65b96dbd89279c4372a68693df63dab30594a4b72f",
+  "tests/benchmarkOffline105.cjs": "24ab2062c9f51a4a280ef297759be22e7335913d43e918be1f657d85fbb370ac",
+  "tests/browser.cjs": "b1582fada2180a12a4fbef535525395fd2ea5b55ee87bff93c7594a5e8ceb718",
+  "tests/browser102.cjs": "3831678c7aeb2df7c6dd8e8cfec14c7a01d15b8db00117f6757fa61e6d4a41ea",
+  "tests/browser103.cjs": "900c6f02de9fd77cbe1a0e034d4247bdaf69811e1dc6f5344789c0ff51bbe98b",
+  "tests/catalog.cjs": "0b9f9237fbf98843ee0efcea7a0ca429c4dabf62764e62d0c7439178db18db72",
+  "tests/history-original-json.cjs": "5549ce59630d0d87a32f7708b64c8bb6c8407c53e8e35c5c5927468037a2aa8d",
+  "tests/metadata.cjs": "a863ed18d4ad501ec7c50c4fa6d8a2a58bee456a8f42ef0c5a85f4251548ca76",
+  "tests/print102.cjs": "6f754d3f34b4fc5a9ef9a8b30d36235d8d0f93742e629072f1c48f17049cabc0",
+  "tests/run-windows.cjs": "ed8cf7b5c63c8a2a029a25e3f2df3d4ef968702a78a5fe9933d34520a9becab5",
+  "tests/service.cjs": "19185a5f1220dec6f1a7e4c82c3b6d882efcb308a9311f5f1d82310d4d083f63",
+  "tests/storage.cjs": "13f3d15f4a428fcafef63ffce3a45725f9ef5252bfae775f74566c713477cb5b",
+  "tests/test101.cjs": "e671497348c23bf3e9cf1d7c57fbe01d1224b924d28f2c5c2ceecc6696342f6e",
+  "tests/test102.cjs": "3fb10f5bbfb3521f9864778830774d53a1cf7ac798404f1271b7706417e31670",
+  "tests/test103.cjs": "04515f039d224ed4fbf3b8f663cf37f06a1001857e8b6a89cdb762ee568c9867",
+  "tests/test104.cjs": "af9d02bbc5f9fc563c07527648a4468552c0980df477255c55c8ad9573cf2fe2",
+  "tests/test105.cjs": "6c6dbdf6cc41e93ceeaba20e25d6f186e50262164e7f25e2804dcdf47c0a9596",
+  "tests/visual-release.cjs": "1a3a7c3d1cd743ef3d7a5797849b304cc9b3ec4f330dc6788231ced459785751",
+  "tests/visual104.cjs": "cc7d0aedc4d6c18713aa05bc57379a6f96e0ddf540e5d5d1a4234cd3e809cbfc",
+  "tests/visual105.cjs": "157f5d412a7f766a6cb984909eb00bec2eff28eedaacb9734305447063e929bd",
+  "tsconfig.json": "42f956ff698e096a2d8e4b8c251192f51d578e63b5ab1f3d248fea67ae700824"
+};
+const fail=message=>{console.error('FAIL: '+message);process.exit(1)};
+const seen=new Set();
+const launcher=process.argv[2]==='--launcher';
+function walk(dir){for(const name of fs.readdirSync(dir)){const full=path.join(dir,name),rel=path.relative(__dirname,full).split(path.sep).join('/'),st=fs.lstatSync(full);if(st.isSymbolicLink())fail('Link not allowed: '+rel);if(st.isDirectory()){if(launcher&&['LOGI','WYNIKI'].includes(rel))continue;if(!Object.keys(expected).some(k=>k.startsWith(rel+'/')))fail('Unexpected directory: '+rel);walk(full);continue}if(!st.isFile())fail('Not a normal file: '+rel);if(rel==='preflight.cjs')continue;if(!Object.hasOwn(expected,rel))fail('Unexpected file: '+rel);if(crypto.createHash('sha256').update(fs.readFileSync(full)).digest('hex')!==expected[rel])fail('Changed file: '+rel);seen.add(rel);}}
+walk(__dirname);for(const rel of Object.keys(expected))if(!seen.has(rel))fail('Missing file: '+rel);
+const html=fs.readFileSync(path.join(__dirname,'reader.html'),'utf8');const matches=[...html.matchAll(/<script id="backup-data" type="application\/json">([\s\S]*?)<\/script>/g)];if(matches.length!==1||matches[0][1]!== '{"snapshots":[],"documents":{},"errors":[]}')fail('Embedded archive not empty');
+console.log('PASS: audited source files match; embedded archive is empty. Do not publish private data. This check is not a full security audit.');

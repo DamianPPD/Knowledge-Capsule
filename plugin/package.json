@@ -1,0 +1,20 @@
+{
+  "name": "lms-plugin-knowledge-capsule",
+  "version": "1.0.0",
+  "description": "Local LM Studio conversation library with manual backups and an offline reader for Windows.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "lms dev",
+    "preflight": "node preflight.cjs"
+  },
+  "author": "DamianPPD",
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "@lmstudio/sdk": "^1.5.0",
+    "zod": "3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.8",
+    "typescript": "5.9.3"
+  }
+}
