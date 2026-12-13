@@ -1,4 +1,4 @@
-# Never commit real chat archives or local settings.
+# Local chat data
 /backups/
 /Knowledge-Capsule-Data/
 /Kopie rozmow/
@@ -6,9 +6,22 @@
 **/CZYTAJ_ROZMOWY.html
 **/archive-report.txt
 **/settings.json
+**/settings-v*.json
+**/kc-reader-metadata-*.json
 **/KAPSULA_NOTATKI.json
+**/*.manifest.json
+**/LOGI/
+**/WYNIKI/
 *.conversation.json
-!demo/conversations/*.conversation.json
+!/demo/conversations/*.conversation.json
+
+# Local builds and diagnostics
+**/node_modules/
+**/dist/
+**/.env
+**/.env.*
+*.log
+*.zip
 __pycache__/
 *.pyc
 *.tmp
