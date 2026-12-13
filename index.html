@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Kapsuła Wiedzy / Knowledge Capsule. Lokalna biblioteka rozmów, czytnik HTML offline i wtyczka LM Studio dla Windows.">
+  <link rel="icon" href="assets/knowledge-capsule-logo.png" type="image/png">
+  <title>Kapsuła Wiedzy / Knowledge Capsule</title>
+  <style>
+    :root {
+      font-family: system-ui, sans-serif;
+      color-scheme: dark;
+      color: #edf4fb;
+      background: #0e1722;
+      --line: #324559;
+      --muted: #b5c4d3;
+      --accent: #83e1ce;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; padding: clamp(18px, 5vw, 62px); line-height: 1.55; }
+    main {
+      width: min(100%, 780px);
+      margin: 0 auto;
+      padding: clamp(20px, 5vw, 44px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #162333;
+    }
+    header { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; }
+    .logo { display: block; width: 68px; height: 68px; object-fit: contain; }
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.08; }
+    h1 span { display: block; font-size: .57em; letter-spacing: .015em; color: var(--accent); margin-top: 7px; }
+    p { margin-block: 15px; color: var(--muted); }
+    nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 26px 0; }
+    nav a {
+      min-width: 0;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      text-decoration: none;
+      background: #1b2b3d;
+      color: inherit;
+      font-weight: 650;
+    }
+    nav a small { display: block; font-size: .82rem; color: var(--muted); font-weight: 450; }
+    nav .primary { background: #83e1ce; border-color: #83e1ce; color: #08251f; }
+    nav .primary small { color: #173b32; }
+    nav a:hover { border-color: var(--accent); }
+    nav .primary:hover { background: #a1efdf; }
+    a:focus-visible { outline: 2px solid #c5f5eb; outline-offset: 3px; }
+    footer { border-top: 1px solid var(--line); padding-top: 14px; color: var(--muted); font-size: .88rem; }
+    footer a { color: var(--accent); text-underline-offset: .22em; }
+    @media (max-width: 530px) { nav { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img class="logo" src="assets/knowledge-capsule-logo.png" width="68" height="68" alt="">
+      <h1>Kapsuła Wiedzy <span lang="en">Knowledge Capsule</span></h1>
+    </header>
+    <p>Przeglądaj i porządkuj lokalne rozmowy z LM Studio w czytniku HTML offline lub we wtyczce dla Windows.</p>
+    <p lang="en">Browse and organize local LM Studio conversations in an offline HTML reader or with the Windows plugin.</p>
+    <nav aria-label="Odnośniki do projektu">
+      <a class="primary" href="https://huggingface.co/spaces/damianppd/knowledge-capsule">Oficjalna strona projektu <small lang="en">Official project site · Hugging Face</small></a>
+      <a href="demo/Demo.html">Uruchom demo <small lang="en">Launch demo · fictional chats</small></a>
+      <a href="Knowledge-Capsule.html">Otwórz czytnik HTML <small lang="en">Open the HTML reader · 2.0.0</small></a>
+      <a href="https://github.com/DamianPPD/Knowledge-Capsule">GitHub <small lang="en">Source code and documentation</small></a>
+      <a href="https://lmstudio.ai/damianppd/knowledge-capsule">Wtyczka w LM Studio Hub <small lang="en">LM Studio plugin · 1.0.0</small></a>
+    </nav>
+    <footer>Copyright (C) 2026 DamianPPD · <a href="https://github.com/DamianPPD/Knowledge-Capsule/blob/v2.0.0/LICENSE">GPL-3.0-or-later</a></footer>
+  </main>
+</body>
+</html>
