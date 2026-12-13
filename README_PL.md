@@ -1,4 +1,12 @@
-<p align="center"><img src="assets/knowledge-capsule-logo.png" width="128" alt="Logo Kapsuły Wiedzy"></p>
+<p align="center"><img src="assets/release-banner-pl.png" alt="Kapsuła Wiedzy — lokalna biblioteka rozmów AI" width="100%"></p>
+
+<p align="center">
+  <img src="assets/release-badge-1.svg" alt="Release: 2.0.0">
+  <img src="assets/release-badge-2.svg" alt="Plugin: 1.0.0">
+  <img src="assets/release-badge-3.svg" alt="GPL: 3.0-or-later">
+  <img src="assets/release-badge-4.svg" alt="Reader: Offline">
+  <img src="assets/release-badge-5.svg" alt="UI: PL / EN">
+</p>
 
 # Kapsuła Wiedzy 2.0.0
 
@@ -17,6 +25,12 @@ Lokalna biblioteka rozmów LM Studio. **Czytnik HTML offline 2.0.0** otwiera wsk
 
 [Strona LM Studio Hub](https://lmstudio.ai/damianppd/knowledge-capsule) będzie dostępna po osobnej publikacji w Hub.
 
+## Pierwsze kroki
+
+**Czytnik offline:** pobierz samodzielny HTML, otwórz go w aktualnej przeglądarce Edge lub Chrome i wskaż pliki rozmów lub folder kopii. Do czytania wskazanych danych nie potrzebujesz LM Studio ani serwera.
+
+**Wtyczka LM Studio:** zainstaluj wtyczkę na Windows i zatwierdź dostęp do wybranych folderów. Kolejne kroki opisuje [instrukcja instalacji i obsługi](docs/Instrukcja-PL.md). Kopie powstają wyłącznie na Twoje polecenie.
+
 ## Porównanie wersji
 
 | Funkcja | Wtyczka LM Studio 1.0.0 | Czytnik HTML 2.0.0 |
@@ -29,9 +43,21 @@ Lokalna biblioteka rozmów LM Studio. **Czytnik HTML offline 2.0.0** otwiera wsk
 
 Zobacz [instrukcję instalacji i obsługi](docs/Instrukcja-PL.md). Zaakceptowaną bazę sprawdzono natywnie na Windows. [Wyniki Windows i regresji wydania](docs/RELEASE-VERIFICATION.md)
 
+## Galeria interfejsu
+
+### Wtyczka LM Studio
+
 ![Interfejs wtyczki z fikcyjnymi rozmowami](screenshots/plugin.png)
 
+### Samodzielny czytnik HTML
+
 ![Czytnik HTML z fikcyjnymi rozmowami](screenshots/offline-html.png)
+
+### Motyw jasny
+
+| Wtyczka LM Studio | Czytnik HTML offline |
+| --- | --- |
+| [![Wtyczka w jasnym motywie](screenshots/plugin-jasny.png)](screenshots/plugin-jasny.png) | [![Czytnik w jasnym motywie](screenshots/offline-jasny.png)](screenshots/offline-jasny.png) |
 
 To rzeczywiste zrzuty interfejsów z Chromium na danych fikcyjnych. Zrzut wtyczki przedstawia jej lokalny czytnik uruchomiony w teście.
 

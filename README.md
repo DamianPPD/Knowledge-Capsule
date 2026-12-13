@@ -1,4 +1,12 @@
-<p align="center"><img src="assets/knowledge-capsule-logo.png" width="128" alt="Knowledge Capsule logo"></p>
+<p align="center"><img src="assets/release-banner-en.png" alt="Knowledge Capsule — local AI conversation library" width="100%"></p>
+
+<p align="center">
+  <img src="assets/release-badge-1.svg" alt="Release: 2.0.0">
+  <img src="assets/release-badge-2.svg" alt="Plugin: 1.0.0">
+  <img src="assets/release-badge-3.svg" alt="GPL: 3.0-or-later">
+  <img src="assets/release-badge-4.svg" alt="Reader: Offline">
+  <img src="assets/release-badge-5.svg" alt="UI: PL / EN">
+</p>
 
 # Knowledge Capsule 2.0.0
 
@@ -17,6 +25,12 @@ A local library for LM Studio conversations. Use the **Offline HTML Reader 2.0.0
 
 [LM Studio Hub listing](https://lmstudio.ai/damianppd/knowledge-capsule) becomes available after separate Hub publication.
 
+## Get started
+
+**Offline reader:** download the standalone HTML, open it in a current Edge or Chrome browser, and choose your conversation files or backup folder. No LM Studio or server is needed to read the selected files.
+
+**LM Studio plugin:** install the Windows plugin and grant access to the selected folders. See the [installation and user guide](docs/User-Guide-EN.md) for the setup steps. Backups are created only when you request them.
+
 ## Choose your reader
 
 | Feature | LM Studio Plugin 1.0.0 | Offline HTML Reader 2.0.0 |
@@ -29,9 +43,21 @@ A local library for LM Studio conversations. Use the **Offline HTML Reader 2.0.0
 
 Use the [installation and user guide](docs/User-Guide-EN.md). The accepted code was tested natively on Windows. See the [release verification](docs/RELEASE-VERIFICATION.md) for the Windows result and the automated release regressions.
 
+## Interface gallery
+
+### LM Studio plugin
+
 ![Plugin reader interface with fictional data](screenshots/plugin.png)
 
+### Standalone HTML reader
+
 ![Standalone HTML reader with fictional data](screenshots/offline-html.png)
+
+### Light theme
+
+| LM Studio plugin | Offline HTML reader |
+| --- | --- |
+| [![Plugin in light theme](screenshots/plugin-jasny.png)](screenshots/plugin-jasny.png) | [![Reader in light theme](screenshots/offline-jasny.png)](screenshots/offline-jasny.png) |
 
 The screenshots show the actual interfaces rendered in Chromium with synthetic fixtures. The plugin screenshot uses the local reader without a running LM Studio host.
 
