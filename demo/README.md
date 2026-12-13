@@ -1,6 +1,6 @@
 # Demo Knowledge Capsule 2.0.0
 
-[Otwórz demo / Open the demo](https://damianppd.github.io/Knowledge-Capsule/demo/Demo.html) · [Fikcyjne notatki / Fictional notes](Demo-notes.json) · [Rozmowy / Conversations](conversations) · [PL](../README_PL.md) · [EN](../README.md)
+[Otwórz demo / Open the demo](https://damianppd-knowledge-capsule.static.hf.space/index.html) · [GitHub Pages](https://damianppd.github.io/Knowledge-Capsule/demo/Demo.html) · [Fikcyjne notatki / Fictional notes](Demo-notes.json) · [Rozmowy / Conversations](conversations) · [PL](../README_PL.md) · [EN](../README.md)
 
 `Demo.html` pokazuje dziesięć fikcyjnych rozmów w czytniku 2.0.0. Wypróbuj wyszukiwanie i motywy. Możesz zaimportować demonstracyjne notatki. Jeżeli chcesz sprawdzić pobranie oryginalnego JSON, wczytaj jeden z plików z `conversations` w czystym czytniku.
 

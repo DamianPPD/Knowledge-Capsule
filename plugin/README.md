@@ -8,7 +8,7 @@ Kapsuła Wiedzy to lokalna biblioteka rozmów LM Studio na Windows. Przeszukuj b
 
 ### Pierwsze uruchomienie
 
-1. Zainstaluj wtyczkę z jej karty w LM Studio Hub, gdy jest dostępna. Przy instalacji z katalogu źródłowego użyj `lms dev --install` obok `manifest.json`.
+1. Otwórz [publiczną kartę wtyczki](https://lmstudio.ai/damianppd/knowledge-capsule), wybierz **Run in LM Studio** i wykonaj kroki pokazane w aplikacji. [Instrukcja instalacji ze źródeł](../docs/Instrukcja-PL.md#instalacja-ze-źródeł-i-testy-deweloperskie) jest przeznaczona do pracy deweloperskiej.
 2. Włącz wtyczkę w **Program** w LM Studio. Poproś „Otwórz Kapsułę Wiedzy”. Jeśli chcesz zmienić ścieżki lub zgodę, poproś o konfigurację Kapsuły.
 3. W oknie ustawień wskaż folder rozmów i oddzielny katalog danych. Zatwierdź lokalny dostęp. Czytnik otworzy się w przeglądarce i zbuduje lokalny indeks. Użyj **Utwórz kopię**, gdy chcesz zachować aktualny zestaw.
 
@@ -22,7 +22,7 @@ Knowledge Capsule is a local conversation library for LM Studio on Windows. Sear
 
 ### First run
 
-1. Install from the Hub artifact page when published, or run `lms dev --install` from the directory containing `manifest.json` for a local source install.
+1. Open the [public plugin page](https://lmstudio.ai/damianppd/knowledge-capsule), select **Run in LM Studio**, and follow the steps in the app. See the [source installation instructions](../docs/User-Guide-EN.md#source-installation-and-developer-tests) for development.
 2. Enable the plugin under **Program** and ask “Open Knowledge Capsule”. To change folders or consent, ask to configure Knowledge Capsule.
 3. Choose the LM Studio conversations folder and a separate Capsule data folder, then approve local access. The browser opens the reader and it builds its index. Choose **Create backup** when you want to preserve the current set.
 
@@ -34,6 +34,6 @@ The plugin reads selected conversation folders and stores its index, annotations
 
 Używaj tego samego identyfikatora `damianppd/knowledge-capsule` przy kolejnych rewizjach Hub i zachowaj ustawione ścieżki danych. Numer rewizji nadaje Hub, a wersja pakietu jest w `package.json`. / Keep the same Hub identifier and configured data paths when updating. Hub assigns its revision independently of the package version.
 
-[GitHub](https://github.com/DamianPPD/Knowledge-Capsule) · [GitHub releases](https://github.com/DamianPPD/Knowledge-Capsule/releases) · [LICENSE](LICENSE) · [Branding](BRANDING.md) · [Credits](CREDITS.md)
+[GitHub](https://github.com/DamianPPD/Knowledge-Capsule) · [Stable release](https://github.com/DamianPPD/Knowledge-Capsule/releases/tag/v2.0.0) · [Project website](https://huggingface.co/spaces/damianppd/knowledge-capsule) · [Launch demo](https://damianppd-knowledge-capsule.static.hf.space/index.html) · [LICENSE](LICENSE) · [Branding](BRANDING.md) · [Credits](CREDITS.md)
 
 Copyright (C) 2026 DamianPPD · GPL-3.0-or-later

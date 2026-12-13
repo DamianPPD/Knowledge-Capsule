@@ -10,9 +10,11 @@
 
 # Kapsuła Wiedzy 2.0.0
 
-Lokalna biblioteka rozmów LM Studio. **Czytnik HTML offline 2.0.0** otwiera wskazane pliki i kopie. **Wtyczka LM Studio 1.0.0** na Windows pozwala przeglądać bieżące rozmowy, porównywać wersje i tworzyć ręczne kopie zapasowe.
+Bezpłatna, otwartoźródłowa biblioteka rozmów LM Studio. Stabilne wydanie zawiera dwa komponenty. **Czytnik HTML offline 2.0.0** otwiera wskazane pliki i kopie. **Wtyczka LM Studio 1.0.0** na Windows pozwala przeglądać bieżące rozmowy, porównywać wersje i tworzyć ręczne kopie zapasowe.
 
-[English](README.md) · [Fikcyjne demo](https://damianppd.github.io/Knowledge-Capsule/demo/Demo.html) · [Historia zmian](CHANGELOG.md) · [Licencja](LICENSE)
+[Pobierz stabilną wersję](https://github.com/DamianPPD/Knowledge-Capsule/releases/tag/v2.0.0) · [Zainstaluj w LM Studio](https://lmstudio.ai/damianppd/knowledge-capsule) · [Strona projektu](https://huggingface.co/spaces/damianppd/knowledge-capsule) · [Uruchom demo](https://damianppd-knowledge-capsule.static.hf.space/index.html) · [Dokumentacja](docs/Instrukcja-PL.md) · [Zgłoś problem](https://github.com/DamianPPD/Knowledge-Capsule/issues)
+
+[English](README.md) · [Historia zmian](CHANGELOG.md) · [Licencja](LICENSE)
 
 ## Pobieranie
 
@@ -23,13 +25,13 @@ Lokalna biblioteka rozmów LM Studio. **Czytnik HTML offline 2.0.0** otwiera wsk
 | [Knowledge-Capsule-Plugin-1.0.0.zip](https://github.com/DamianPPD/Knowledge-Capsule/releases/download/v2.0.0/Knowledge-Capsule-Plugin-1.0.0.zip) | Kod wtyczki, instalacja i automaty Windows |
 | [SHA256SUMS.txt](https://github.com/DamianPPD/Knowledge-Capsule/releases/download/v2.0.0/SHA256SUMS.txt) | Sumy SHA-256 trzech plików |
 
-[Strona LM Studio Hub](https://lmstudio.ai/damianppd/knowledge-capsule) będzie dostępna po osobnej publikacji w Hub.
+Wtyczka 1.0.0 dla Windows jest publicznie dostępna w [LM Studio Hub](https://lmstudio.ai/damianppd/knowledge-capsule). Paczka ZIP zawiera źródła i narzędzia deweloperskie.
 
 ## Pierwsze kroki
 
 **Czytnik offline:** pobierz samodzielny HTML, otwórz go w aktualnej przeglądarce Edge lub Chrome i wskaż pliki rozmów lub folder kopii. Do czytania wskazanych danych nie potrzebujesz LM Studio ani serwera.
 
-**Wtyczka LM Studio:** zainstaluj wtyczkę na Windows i zatwierdź dostęp do wybranych folderów. Kolejne kroki opisuje [instrukcja instalacji i obsługi](docs/Instrukcja-PL.md). Kopie powstają wyłącznie na Twoje polecenie.
+**Wtyczka LM Studio:** otwórz [publiczną kartę wtyczki](https://lmstudio.ai/damianppd/knowledge-capsule), wybierz **Run in LM Studio** i wykonaj kroki wyświetlone w aplikacji. Przy pierwszym uruchomieniu Kapsuły zatwierdź dostęp do wybranych folderów. Kolejne kroki opisuje [instrukcja instalacji i obsługi](docs/Instrukcja-PL.md). Kopie powstają wyłącznie na Twoje polecenie.
 
 ## Porównanie wersji
 
@@ -63,6 +65,6 @@ To rzeczywiste zrzuty interfejsów z Chromium na danych fikcyjnych. Zrzut wtyczk
 
 ## Dane, kompatybilność i licencja
 
-[Prywatność](docs/PRIVACY.md) · [Wymagania i ograniczenia](docs/REQUIREMENTS.md) · [Przenoszenie kopii z Beta 9](docs/LEGACY-ARCHIVE.md). Menedżer Pythona jest dostępny w dotychczasowym [wydaniu Beta 9](https://github.com/DamianPPD/Knowledge-Capsule/releases/tag/v2.0.0-beta.9).
+Czytnik offline przetwarza wskazane pliki w przeglądarce. Wtyczka przechowuje indeks i kopie w lokalnym katalogu danych Kapsuły. [Prywatność](docs/PRIVACY.md) · [Wymagania i ograniczenia](docs/REQUIREMENTS.md) · [Przenoszenie kopii z Beta 9](docs/LEGACY-ARCHIVE.md). Menedżer Pythona jest dostępny w dotychczasowym [wydaniu Beta 9](https://github.com/DamianPPD/Knowledge-Capsule/releases/tag/v2.0.0-beta.9).
 
 **Copyright (C) 2026 DamianPPD.** Licencja [GPL-3.0-or-later](LICENSE). [Autorstwo](CREDITS.md) · [Zasady marki](BRANDING.md) · [Komponenty zewnętrzne](docs/THIRD-PARTY-NOTICES.md)

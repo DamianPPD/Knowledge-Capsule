@@ -2,7 +2,7 @@
 
 | Składnik / Component | Wymagania / Requirements |
 | --- | --- |
-| Wtyczka 1.0.0 / Plugin | Windows z LM Studio obsługującym wtyczki i aktualnym CLI `lms`. Wbudowany runtime z `node:sqlite`. / Windows with plugin-capable LM Studio and its CLI. An embedded runtime with `node:sqlite`. |
+| Wtyczka 1.0.0 / Plugin | Windows z LM Studio obsługującym wtyczki i wbudowanym runtime z `node:sqlite`. CLI `lms` służy do instalacji ze źródeł i pracy deweloperskiej. / Windows with plugin-capable LM Studio and an embedded runtime with `node:sqlite`. The `lms` CLI is used for source installs and development. |
 | Czytnik 2.0.0 / Reader | Aktualny Edge lub Chrome z obsługą wskazywania plików i folderów. / Current Edge or Chrome with browser file and folder selection. |
 | Preflight i automaty / Preflight and test tools | Oddzielny Node.js 24 LTS i npm do automatów. Pierwsze uruchomienie może pobrać zależności z npm. / Separate Node.js 24 LTS and npm for the test tools. First use may download dependencies. |
 | Miejsce / Storage | Użytkownik wybiera położenie danych. Zapis kopii wymaga miejsca na nowy pełny zestaw plików bieżących i indeks. / Choose a data folder with space for a full set of current files and the index. |

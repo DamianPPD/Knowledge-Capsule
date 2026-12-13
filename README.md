@@ -10,9 +10,11 @@
 
 # Knowledge Capsule 2.0.0
 
-A local library for LM Studio conversations. Use the **Offline HTML Reader 2.0.0** to open files and backups you select, or install the **LM Studio Plugin 1.0.0** on Windows to browse current chats and manage dated backups in one place.
+A free, open-source local library for LM Studio conversations. The stable release includes two ways to use it. Use the **Offline HTML Reader 2.0.0** to open files and backups you select, or install the **LM Studio Plugin 1.0.0** on Windows to browse current chats and manage dated backups in one place.
 
-[Polski](README_PL.md) · [Try the fictional demo](https://damianppd.github.io/Knowledge-Capsule/demo/Demo.html) · [What's new](CHANGELOG.md) · [Project license](LICENSE)
+[Download stable release](https://github.com/DamianPPD/Knowledge-Capsule/releases/tag/v2.0.0) · [Install in LM Studio](https://lmstudio.ai/damianppd/knowledge-capsule) · [Project website](https://huggingface.co/spaces/damianppd/knowledge-capsule) · [Launch demo](https://damianppd-knowledge-capsule.static.hf.space/index.html) · [Documentation](docs/User-Guide-EN.md) · [Report an issue](https://github.com/DamianPPD/Knowledge-Capsule/issues)
+
+[Polski](README_PL.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)
 
 ## Downloads
 
@@ -23,13 +25,13 @@ A local library for LM Studio conversations. Use the **Offline HTML Reader 2.0.0
 | [Knowledge-Capsule-Plugin-1.0.0.zip](https://github.com/DamianPPD/Knowledge-Capsule/releases/download/v2.0.0/Knowledge-Capsule-Plugin-1.0.0.zip) | Plugin sources, Windows installation and test tools |
 | [SHA256SUMS.txt](https://github.com/DamianPPD/Knowledge-Capsule/releases/download/v2.0.0/SHA256SUMS.txt) | SHA-256 for all three downloads |
 
-[LM Studio Hub listing](https://lmstudio.ai/damianppd/knowledge-capsule) becomes available after separate Hub publication.
+Plugin 1.0.0 for Windows is listed publicly on [LM Studio Hub](https://lmstudio.ai/damianppd/knowledge-capsule). The ZIP includes the source and developer tools.
 
 ## Get started
 
 **Offline reader:** download the standalone HTML, open it in a current Edge or Chrome browser, and choose your conversation files or backup folder. No LM Studio or server is needed to read the selected files.
 
-**LM Studio plugin:** install the Windows plugin and grant access to the selected folders. See the [installation and user guide](docs/User-Guide-EN.md) for the setup steps. Backups are created only when you request them.
+**LM Studio plugin:** open the [public plugin page](https://lmstudio.ai/damianppd/knowledge-capsule), select **Run in LM Studio**, then follow the app prompts. When opening Knowledge Capsule for the first time, grant access to the folders you choose. See the [installation and user guide](docs/User-Guide-EN.md) for the setup steps. Backups are created only when you request them.
 
 ## Choose your reader
 
@@ -63,6 +65,6 @@ The screenshots show the actual interfaces rendered in Chromium with synthetic f
 
 ## Data, compatibility and license
 
-Consult the [privacy notice](docs/PRIVACY.md), [system requirements and limits](docs/REQUIREMENTS.md), and [Beta 9 archive migration notes](docs/LEGACY-ARCHIVE.md). The original Python manager is available in the [Beta 9 release](https://github.com/DamianPPD/Knowledge-Capsule/releases/tag/v2.0.0-beta.9).
+The offline reader processes the files you select in your browser. The plugin stores its index and backups in the local Capsule data folder. Consult the [privacy notice](docs/PRIVACY.md), [system requirements and limits](docs/REQUIREMENTS.md), and [Beta 9 archive migration notes](docs/LEGACY-ARCHIVE.md). The original Python manager is available in the [Beta 9 release](https://github.com/DamianPPD/Knowledge-Capsule/releases/tag/v2.0.0-beta.9).
 
 **Copyright (C) 2026 DamianPPD.** Licensed under [GPL-3.0-or-later](LICENSE). [Credits](CREDITS.md) · [Branding](BRANDING.md) · [Third-party notices](docs/THIRD-PARTY-NOTICES.md)
