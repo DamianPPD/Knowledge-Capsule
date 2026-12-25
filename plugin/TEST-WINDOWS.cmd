@@ -6,7 +6,7 @@ if errorlevel 1 (
   exit /b 1
 )
 if not exist "%~dp0tests\run-windows.cjs" (
-  echo FAIL: Umiesc ten plik w glownym folderze rozpakowanej paczki Knowledge Capsule Plugin 1.0.0.
+  echo FAIL: Umiesc ten plik w glownym folderze rozpakowanej paczki Knowledge Capsule Plugin 1.1.0.
   exit /b 1
 )
 pushd "%~dp0"

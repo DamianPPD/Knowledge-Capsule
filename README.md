@@ -1,49 +1,44 @@
 <p align="center"><img src="assets/release-banner-en.png" alt="Knowledge Capsule — local AI conversation library" width="100%"></p>
 
 <p align="center">
-  <img src="assets/release-badge-1.svg" alt="Release: 2.0.0">
-  <img src="assets/release-badge-2.svg" alt="Plugin: 1.0.0">
+  <img src="assets/release-badge-1.svg" alt="Release: 2.1.0">
+  <img src="assets/release-badge-2.svg" alt="Plugin: 1.1.0">
   <img src="assets/release-badge-3.svg" alt="GPL: 3.0-or-later">
   <img src="assets/release-badge-4.svg" alt="Reader: Offline">
   <img src="assets/release-badge-5.svg" alt="UI: PL / EN">
 </p>
 
-# Knowledge Capsule 2.0.0
+# Knowledge Capsule 2.1.0
 
-A free, open-source local library for LM Studio conversations. The stable release includes two ways to use it. Use the **Offline HTML Reader 2.0.0** to open files and backups you select, or install the **LM Studio Plugin 1.0.0** on Windows to browse current chats and manage dated backups in one place.
+[Polski](README_PL.md) · [User guide](docs/User-Guide-EN.md) · [What changed](docs/RELEASE-NOTES-v2.1.0.md) · [Demo](https://damianppd.github.io/Knowledge-Capsule/demo/Demo.html) · [LM Studio Hub](https://lmstudio.ai/damianppd/knowledge-capsule) · [Hugging Face](https://huggingface.co/spaces/damianppd/knowledge-capsule) · [Issues](https://github.com/DamianPPD/Knowledge-Capsule/issues)
 
-[Download stable release](https://github.com/DamianPPD/Knowledge-Capsule/releases/tag/v2.0.0) · [Install in LM Studio](https://lmstudio.ai/damianppd/knowledge-capsule) · [Project website](https://huggingface.co/spaces/damianppd/knowledge-capsule) · [Launch demo](https://damianppd-knowledge-capsule.static.hf.space/index.html) · [Documentation](docs/User-Guide-EN.md) · [Report an issue](https://github.com/DamianPPD/Knowledge-Capsule/issues)
+**Knowledge Capsule** helps you search LM Studio conversations, compare saved versions and keep notes. Download the original JSON, export TXT or Markdown, or print to PDF.
 
-[Polski](README_PL.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)
+| Download | Contents |
+|---|---|
+| [Knowledge-Capsule-2.1.0.html](https://github.com/DamianPPD/Knowledge-Capsule/raw/main/downloads/2.1.0/Knowledge-Capsule-2.1.0.html) | Single HTML file to open from disk |
+| [Knowledge-Capsule-2.1.0.zip](https://github.com/DamianPPD/Knowledge-Capsule/raw/main/downloads/2.1.0/Knowledge-Capsule-2.1.0.zip) | Reader, demo and guides |
+| [Knowledge-Capsule-Plugin-1.1.0.zip](https://github.com/DamianPPD/Knowledge-Capsule/raw/main/downloads/2.1.0/Knowledge-Capsule-Plugin-1.1.0.zip) | Windows plugin with sources and tests |
+| [Knowledge-Capsule-Hub-1.1.0.zip](https://github.com/DamianPPD/Knowledge-Capsule/raw/main/downloads/2.1.0/Knowledge-Capsule-Hub-1.1.0.zip) | Plugin bundle for LM Studio Hub |
+| [SHA256SUMS.txt](https://github.com/DamianPPD/Knowledge-Capsule/raw/main/downloads/2.1.0/SHA256SUMS.txt) | Checksums |
 
-## Downloads
+> Plugin 1.1.0 passed Linux and Chromium checks. Full Windows integration with LM Studio still needs verification. [PL / EN](docs/RELEASE-VERIFICATION.md)
 
-| File | Use |
-| --- | --- |
-| [Knowledge-Capsule-2.0.0.html](https://github.com/DamianPPD/Knowledge-Capsule/releases/download/v2.0.0/Knowledge-Capsule-2.0.0.html) | Single-file offline reader |
-| [Knowledge-Capsule-2.0.0.zip](https://github.com/DamianPPD/Knowledge-Capsule/releases/download/v2.0.0/Knowledge-Capsule-2.0.0.zip) | Reader, demo and documentation |
-| [Knowledge-Capsule-Plugin-1.0.0.zip](https://github.com/DamianPPD/Knowledge-Capsule/releases/download/v2.0.0/Knowledge-Capsule-Plugin-1.0.0.zip) | Plugin sources, Windows installation and test tools |
-| [SHA256SUMS.txt](https://github.com/DamianPPD/Knowledge-Capsule/releases/download/v2.0.0/SHA256SUMS.txt) | SHA-256 for all three downloads |
+## Why does the tab go offline?
 
-Plugin 1.0.0 for Windows is listed publicly on [LM Studio Hub](https://lmstudio.ai/damianppd/knowledge-capsule). The ZIP includes the source and developer tools.
+Previously, losing the plugin connection could interrupt your reading. Each tab now receives the conversations when it opens. **Session ended · Offline** means you can keep reading, searching, annotating and exporting. The timestamp tells you when the data was loaded. The original chats stay in LM Studio.
 
-## Get started
+**To see new chats**, select **Copy command**, paste it into LM Studio and send it. Each tool call opens a fresh tab. An older tab keeps its original view. **F5 closes the preview** and may show a connection error.
 
-**Offline reader:** download the standalone HTML, open it in a current Edge or Chrome browser, and choose your conversation files or backup folder. No LM Studio or server is needed to read the selected files.
+## Windows plugin 1.1.0
 
-**LM Studio plugin:** open the [public plugin page](https://lmstudio.ai/damianppd/knowledge-capsule), select **Run in LM Studio**, then follow the app prompts. When opening Knowledge Capsule for the first time, grant access to the folders you choose. See the [installation and user guide](docs/User-Guide-EN.md) for the setup steps. Backups are created only when you request them.
+1. Download the plugin archive from GitHub. Extract it, open a terminal beside `manifest.json` and run `lms dev --install`. If using LM Studio Hub, check the version in the listing.
+2. Enable **Knowledge Capsule** in chat integrations, disable any test builds and select a tool-capable model. Ask **Open Knowledge Capsule**. On first use, check the chat folder and a separate data folder, then approve access.
+3. If the model says the reader is already open, check whether it actually called the tool. In a new chat, send **Call `open_knowledge_capsule` now without arguments. I need a new tab with current data.**
+4. To back up chats or open a folder in Explorer, choose **Backups & files…** and send the copied command in LM Studio. Select **Create backup** in the management tab, wait for the result and choose **Finish managing**. Management runs for up to 10 minutes. Opening the reader alone creates no backup.
+5. Use `configure_knowledge_capsule` to change folders or consent. Close previous tabs to remove their open previews.
 
-## Choose your reader
-
-| Feature | LM Studio Plugin 1.0.0 | Offline HTML Reader 2.0.0 |
-| --- | --- | --- |
-| Data sources | Current chats, dated backups, handpicked files, folders and drag-and-drop | Selected JSON files, folders, dated backups and drag-and-drop |
-| Archive | Manual backups and byte verification, skip identical sets, incremental SQLite index, conversation version history | Open existing backup folders, switch between available snapshots |
-| Reading | Search and navigate hits, print or save to PDF, export TXT or Markdown, download the selected original JSON | Same reading and export tools. Original download requires the selected file or backup folder. |
-| Organization | Favorites, hidden chats, custom titles, notes and categories, highlights, reading position, metadata export and import | Local browser annotations and settings, export and import |
-| Display | Polish and English, four themes, text size, interface scale, resizable sidebar | The same display controls |
-
-Use the [installation and user guide](docs/User-Guide-EN.md). The accepted code was tested natively on Windows. See the [release verification](docs/RELEASE-VERIFICATION.md) for the Windows result and the automated release regressions.
+**Notes** belong to your browser profile and archive location. Export them separately as JSON before moving to another computer, profile or path. If another tab saved a change, download your draft as TXT before loading the newer version.
 
 ## Interface gallery
 

@@ -457,6 +457,32 @@ export class Catalog {
     return { error, retry };
   }
 
+  // Read each distinct version once. Retain the locations of identical copies.
+  async capture() {
+    const scope = this.scope({range:'combined'});
+    const found = this.db.prepare(`SELECT f.*,c.hash AS content_key FROM files f
+      JOIN contents c ON c.id=f.content WHERE f.location<=?
+      ORDER BY f.location DESC, f.updated DESC, f.rel LIMIT 50001`).all(scope.max);
+    const files: Record<string,string> = Object.create(null);
+    const items: ChatSummary[] = [];
+    let bytes = 0, skipped = 0;
+    for (const row of found) {
+      if(items.length>=50000){ skipped++; break; }
+      const hash=String(row.raw);
+      if(!files[hash]){
+        if (bytes+Number(row.size)>96*1024*1024){skipped++;continue;}
+        try {
+          const {raw}=await this.readIndexedBytes(row);
+          bytes+=raw.length;
+          files[hash]=raw.toString('base64');
+        } catch { skipped++; continue; }
+      }
+      items.push({...this.version(row,scope),versionCount:1,backupStatus:this.backupStatus(row)});
+    }
+    const names=this.db.prepare('SELECT name FROM snapshots WHERE error IS NULL ORDER BY name DESC').all().map(row=>String(row.name));
+    return {files,items,names,skipped,at:Date.now()};
+  }
+
   private scope(query: ListQuery): Scope {
     if (query.range === 'live') return this.sourceAvailable ? { min: LIVE, max: LIVE } : { min: LIVE, max: ARCHIVE_MAX };
     if (query.range === 'combined') return { min: '', max: this.sourceAvailable ? LIVE : ARCHIVE_MAX };

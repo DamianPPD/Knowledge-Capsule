@@ -1,39 +1,51 @@
-<p align="center"><img src="logo.png" width="128" alt="Knowledge Capsule logo"></p>
+<p align="center"><img src="logo.png" width="112" alt="Knowledge Capsule"></p>
 
-# Knowledge Capsule · LM Studio Plugin 1.0.0
+# Knowledge Capsule · LM Studio Plugin 1.1.0
 
-## Polski
+[GitHub](https://github.com/DamianPPD/Knowledge-Capsule) · [LM Studio Hub](https://lmstudio.ai/damianppd/knowledge-capsule) · [Hugging Face](https://huggingface.co/spaces/damianppd/knowledge-capsule) · [Demo](https://damianppd.github.io/Knowledge-Capsule/demo/Demo.html)
 
-Kapsuła Wiedzy to lokalna biblioteka rozmów LM Studio na Windows. Przeszukuj bieżące rozmowy i zachowane wersje, twórz ręczne kopie zapasowe, dodawaj notatki i zakreślenia. Zapisuj rozmowy do TXT i Markdown, drukuj je lub pobieraj oryginalne JSON. Samodzielny czytnik HTML 2.0.0 otwiera wybrane pliki i istniejące kopie. Oba czytniki obsługują PL/EN i cztery motywy.
+**Kapsuła Wiedzy** pozwala przeszukiwać rozmowy z LM Studio, zestawiać wersje z kopii i wracać do własnych notatek. Możesz pobrać oryginalny JSON, zapisać TXT lub Markdown i wydrukować rozmowę do PDF.
 
-### Pierwsze uruchomienie
+## Dlaczego karta działa offline?
 
-1. Otwórz [publiczną kartę wtyczki](https://lmstudio.ai/damianppd/knowledge-capsule), wybierz **Run in LM Studio** i wykonaj kroki pokazane w aplikacji. [Instrukcja instalacji ze źródeł](../docs/Instrukcja-PL.md#instalacja-ze-źródeł-i-testy-deweloperskie) jest przeznaczona do pracy deweloperskiej.
-2. Włącz wtyczkę w **Program** w LM Studio. Poproś „Otwórz Kapsułę Wiedzy”. Jeśli chcesz zmienić ścieżki lub zgodę, poproś o konfigurację Kapsuły.
-3. W oknie ustawień wskaż folder rozmów i oddzielny katalog danych. Zatwierdź lokalny dostęp. Czytnik otworzy się w przeglądarce i zbuduje lokalny indeks. Użyj **Utwórz kopię**, gdy chcesz zachować aktualny zestaw.
+Wcześniej zamknięcie połączenia z wtyczką mogło przerwać czytanie w połowie pracy. Teraz karta dostaje rozmowy przy otwarciu. Gdy zobaczysz **Sesja zakończona · Tryb offline**, możesz dalej czytać, wyszukiwać, robić notatki i eksportować. Godzina na pasku pokazuje, z kiedy pochodzą dane. Rozmowy pozostają w LM Studio.
 
-Zaakceptowaną bazę przetestowano natywnie na Windows. Potrzebujesz LM Studio z obsługą wtyczek, jego runtime z `node:sqlite`, przeglądarki Edge lub Chrome, uprawnień do wybranych folderów i miejsca na kopie. Osobny Node.js 24 LTS służy do uruchamiania automatów z paczki GitHub.
+**Nowe dane** — kliknij **Kopiuj polecenie**, wklej je do czatu LM Studio i wyślij. Każde wywołanie otwiera nową kartę. Starsza zachowuje swój widok. **F5 przerwie podgląd** i może wyświetlić błąd połączenia.
 
-Wtyczka czyta wskazane rozmowy, zapisuje lokalny indeks, notatki i kopie. Widok działa przez pętlę zwrotną i wymaga zgody. Operacja otwarcia zwraca modelowi status. Treść pozostaje lokalna. Wczytanie, eksport i pobieranie oryginału nie tworzą kopii. Kopię zatwierdza użytkownik.
+## Wtyczka 1.1.0 na Windows
 
-## English
+1. Pobierz paczkę wtyczki z GitHub. Rozpakuj ją, otwórz terminal w folderze z `manifest.json` i wykonaj `lms dev --install`. Jeśli korzystasz z LM Studio Hub, sprawdź numer wersji w opisie.
+2. Włącz **Knowledge Capsule** w integracjach czatu, wyłącz edycje testowe i wybierz model obsługujący narzędzia. Napisz **Otwórz Kapsułę Wiedzy**. Przy pierwszym użyciu sprawdź folder rozmów i oddzielny folder danych, a następnie zatwierdź dostęp.
+3. Jeżeli model odpowie „już otwarta”, sprawdź, czy faktycznie wywołał narzędzie. W nowym czacie wyślij **Wywołaj teraz `open_knowledge_capsule` bez argumentów. Potrzebuję nowej karty z aktualnymi danymi.**
+4. Aby utworzyć kopię lub otworzyć folder w Eksploratorze, wybierz **Kopie i pliki…** i wyślij skopiowane polecenie w LM Studio. W karcie zarządzania kliknij **Utwórz kopię**, poczekaj na wynik i wybierz **Zakończ zarządzanie**. Sesja trwa do 10 minut. Zwykłe otwarcie Kapsuły nie tworzy kopii.
+5. Foldery i zgodę zmienisz przez `configure_knowledge_capsule`. Zamknij poprzednie karty, jeśli nie chcesz pozostawić otwartego podglądu.
 
-Knowledge Capsule is a local conversation library for LM Studio on Windows. Search current chats and saved versions, create manual backups, annotate conversations, export TXT and Markdown, print or download the original JSON. The separate Offline HTML Reader 2.0.0 opens the files and backups you select. Both interfaces offer Polish, English and four themes.
+**Notatki** są związane z profilem przeglądarki i folderem archiwum. Przed zmianą komputera, profilu lub ścieżki wyeksportuj je osobno do JSON. Jeśli inna karta zapisała zmianę, pobierz swój szkic jako TXT przed wczytaniem nowszej wersji.
 
-### First run
+---
 
-1. Open the [public plugin page](https://lmstudio.ai/damianppd/knowledge-capsule), select **Run in LM Studio**, and follow the steps in the app. See the [source installation instructions](../docs/User-Guide-EN.md#source-installation-and-developer-tests) for development.
-2. Enable the plugin under **Program** and ask “Open Knowledge Capsule”. To change folders or consent, ask to configure Knowledge Capsule.
-3. Choose the LM Studio conversations folder and a separate Capsule data folder, then approve local access. The browser opens the reader and it builds its index. Choose **Create backup** when you want to preserve the current set.
+**Knowledge Capsule** helps you search LM Studio conversations, compare saved versions and keep notes. Download the original JSON, export TXT or Markdown, or print to PDF.
 
-The accepted baseline was tested natively on Windows. Requirements are a plugin-capable LM Studio with its embedded runtime providing `node:sqlite`, current Edge or Chrome, permission to use the selected folders and storage for backups. The separate GitHub test tools use Node.js 24 LTS.
+## Why does the tab go offline?
 
-The plugin reads selected conversation folders and stores its index, annotations and snapshots locally. The browser service listens on loopback and checks consent. Opening the plugin returns a status to the model. Conversation contents stay on the device. Backups require an explicit user action.
+Previously, losing the plugin connection could interrupt your reading. Each tab now receives the conversations when it opens. **Session ended · Offline** means you can keep reading, searching, annotating and exporting. The timestamp tells you when the data was loaded. The original chats stay in LM Studio.
 
-## Updates / Aktualizacje
+**To see new chats**, select **Copy command**, paste it into LM Studio and send it. Each tool call opens a fresh tab. An older tab keeps its original view. **F5 closes the preview** and may show a connection error.
 
-Używaj tego samego identyfikatora `damianppd/knowledge-capsule` przy kolejnych rewizjach Hub i zachowaj ustawione ścieżki danych. Numer rewizji nadaje Hub, a wersja pakietu jest w `package.json`. / Keep the same Hub identifier and configured data paths when updating. Hub assigns its revision independently of the package version.
+## Windows plugin 1.1.0
 
-[GitHub](https://github.com/DamianPPD/Knowledge-Capsule) · [Stable release](https://github.com/DamianPPD/Knowledge-Capsule/releases/tag/v2.0.0) · [Project website](https://huggingface.co/spaces/damianppd/knowledge-capsule) · [Launch demo](https://damianppd-knowledge-capsule.static.hf.space/index.html) · [LICENSE](LICENSE) · [Branding](BRANDING.md) · [Credits](CREDITS.md)
+1. Download the plugin archive from GitHub. Extract it, open a terminal beside `manifest.json` and run `lms dev --install`. If using LM Studio Hub, check the version in the listing.
+2. Enable **Knowledge Capsule** in chat integrations, disable any test builds and select a tool-capable model. Ask **Open Knowledge Capsule**. On first use, check the chat folder and a separate data folder, then approve access.
+3. If the model says the reader is already open, check whether it actually called the tool. In a new chat, send **Call `open_knowledge_capsule` now without arguments. I need a new tab with current data.**
+4. To back up chats or open a folder in Explorer, choose **Backups & files…** and send the copied command in LM Studio. Select **Create backup** in the management tab, wait for the result and choose **Finish managing**. Management runs for up to 10 minutes. Opening the reader alone creates no backup.
+5. Use `configure_knowledge_capsule` to change folders or consent. Close previous tabs to remove their open previews.
 
-Copyright (C) 2026 DamianPPD · GPL-3.0-or-later
+**Notes** belong to your browser profile and archive location. Export them separately as JSON before moving to another computer, profile or path. If another tab saved a change, download your draft as TXT before loading the newer version.
+
+`manage_knowledge_capsule` · Kopie i pliki / Backups and files
+
+Windows · LM Studio (node:sqlite) · Edge / Chrome · PL / EN · HTML 2.1.0
+
+[Instrukcja](https://github.com/DamianPPD/Knowledge-Capsule/blob/main/docs/Instrukcja-PL.md) · [Guide](https://github.com/DamianPPD/Knowledge-Capsule/blob/main/docs/User-Guide-EN.md) · [Privacy](https://github.com/DamianPPD/Knowledge-Capsule/blob/main/docs/PRIVACY.md)
+
+Copyright (C) 2026 DamianPPD · GPL-3.0-or-later · [Branding](https://github.com/DamianPPD/Knowledge-Capsule/blob/main/BRANDING.md)

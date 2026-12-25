@@ -341,9 +341,9 @@ test('pełny pomiar uwzględnia pliki pomocnicze i pozostałości nieukończoneg
  } finally { await service.close(); }
 }));
 
-test('SDK rejestruje jedynie odczyt i ustawienia, bez narzędzia tworzenia kopii',async()=>{
+test('SDK otwiera czytnik, panel zarządzania i ustawienia bez bezpośredniego narzędzia kopii',async()=>{
  const {toolsProvider}=require(path.join(build,'toolsProvider.js'));
  const tools=await toolsProvider({});
- assert.deepEqual(tools.map(tool=>tool.name),['open_knowledge_capsule','configure_knowledge_capsule']);
+ assert.deepEqual(tools.map(tool=>tool.name),['open_knowledge_capsule','manage_knowledge_capsule','configure_knowledge_capsule']);
  if(process.platform!=='win32')for(const tool of tools)assert.match(await tool.implementation({},{}),/targets Windows/);
 });

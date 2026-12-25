@@ -2,34 +2,39 @@
 
 [Polski](Instrukcja-PL.md) · [Requirements](REQUIREMENTS.md) · [Privacy](PRIVACY.md)
 
-## Offline HTML Reader 2.0.0
+## Offline HTML Reader 2.1.0
 
-1. Download [Knowledge-Capsule-2.0.0.html](https://github.com/DamianPPD/Knowledge-Capsule/releases/download/v2.0.0/Knowledge-Capsule-2.0.0.html) and open it from disk in current Edge or Chrome. Once downloaded, the reader works without LM Studio or an internet connection.
+1. Download [Knowledge-Capsule-2.1.0.html](https://github.com/DamianPPD/Knowledge-Capsule/raw/main/downloads/2.1.0/Knowledge-Capsule-2.1.0.html) and open it from disk in current Edge or Chrome. Once downloaded, the reader works without LM Studio or an internet connection.
 2. Choose JSON files, pick a folder or drop files under **Load conversations**. To load dated backups, select a `backups` directory under **Data and archive**.
 3. Open a conversation and use search, favorites, hidden chats and notes. In **Save conversations**, export TXT or Markdown. The top toolbar offers Print / PDF.
 4. The download button next to **Original JSON** saves the exact original file when it is available. In the DEMO, import a fixture file from `demo/conversations` to try downloading original bytes.
 
-## Demo without installation
+[Demo](https://damianppd.github.io/Knowledge-Capsule/demo/Demo.html)
 
-[Launch the demo](https://damianppd-knowledge-capsule.static.hf.space/index.html) in your browser. Try search, themes, notes and export with fictional chats.
+**Knowledge Capsule** helps you search LM Studio conversations, compare saved versions and keep notes. Download the original JSON, export TXT or Markdown, or print to PDF.
 
-## LM Studio Plugin 1.0.0
+## Why does the tab go offline?
 
-1. On Windows, open the [plugin page on LM Studio Hub](https://lmstudio.ai/damianppd/knowledge-capsule) and select **Run in LM Studio**. Allow the browser to open LM Studio and follow the steps shown in the app.
-2. Enable **Knowledge Capsule** under **Program** in LM Studio and ask “Open Knowledge Capsule”. Approve local access and choose the LM Studio conversations folder and a separate Capsule data folder. For a standard Windows installation, look in `%USERPROFILE%\.lmstudio\conversations` unless you selected another location.
-3. Select current conversations, all snapshots or one dated snapshot. Use **Create backup** for a manual backup. An identical set leaves the count unchanged. Open the history below a chat title to select a previous version and download its original JSON. The counter buttons open the configured folders.
-4. **Data and archive** offers the same standalone HTML file as the 2.0.0 release.
+Previously, losing the plugin connection could interrupt your reading. Each tab now receives the conversations when it opens. **Session ended · Offline** means you can keep reading, searching, annotating and exporting. The timestamp tells you when the data was loaded. The original chats stay in LM Studio.
 
-### Source installation and developer tests
+**To see new chats**, select **Copy command**, paste it into LM Studio and send it. Each tool call opens a fresh tab. An older tab keeps its original view. **F5 closes the preview** and may show a connection error.
 
-Extract the plugin ZIP and run `lms dev --install` from the directory containing `manifest.json`. Use `lms dev` for development mode. The separate local preflight uses Node.js 24 LTS and `node preflight.cjs`.
+## Windows plugin 1.1.0
 
-## Keeping data on upgrade
+1. Download the plugin archive from GitHub. Extract it, open a terminal beside `manifest.json` and run `lms dev --install`. If using LM Studio Hub, check the version in the listing.
+2. Enable **Knowledge Capsule** in chat integrations, disable any test builds and select a tool-capable model. Ask **Open Knowledge Capsule**. On first use, check the chat folder and a separate data folder, then approve access.
+3. If the model says the reader is already open, check whether it actually called the tool. In a new chat, send **Call `open_knowledge_capsule` now without arguments. I need a new tab with current data.**
+4. To back up chats or open a folder in Explorer, choose **Backups & files…** and send the copied command in LM Studio. Select **Create backup** in the management tab, wait for the result and choose **Finish managing**. Management runs for up to 10 minutes. Opening the reader alone creates no backup.
+5. Use `configure_knowledge_capsule` to change folders or consent. Close previous tabs to remove their open previews.
 
-Keep the same plugin ID and configured data paths when upgrading a plugin installation. Existing snapshots, index and local metadata remain usable. When switching to the standalone file under a new name or a different browser, export metadata from the old reader. Load the same conversations in the new reader before importing notes and settings.
+**Notes** belong to your browser profile and archive location. Export them separately as JSON before moving to another computer, profile or path. If another tab saved a change, download your draft as TXT before loading the newer version.
 
-## Reporting an issue
+## Upgrading and recovering data
 
-Open [GitHub Issues](https://github.com/DamianPPD/Knowledge-Capsule/issues). Include your reader or plugin version, LM Studio or browser version, and the steps to reproduce the issue. Use a fictional example in place of private chats or backups.
+Before upgrading, export your notes and keep the existing data folder. Reuse that location. On first use in a browser profile, the plugin tries to read existing annotations from `kc-reader-metadata-v1.json`. Further edits go to the browser. The previous file is not synchronized. Import your metadata if needed and review conflicts. Test data uses separate storage.
 
-[Beta 9 archives](LEGACY-ARCHIVE.md) · [Verification](RELEASE-VERIFICATION.md)
+Select a chat and a version from its history. Search again after changing scope. If you see **Partial load**, check the source files and open the required JSON separately in the HTML reader. If saving is unavailable, download your text as TXT. If the local port is busy, finish managing before opening another tab.
+
+Keep a separate copy of your data for rollback to [release 2.0.0](https://github.com/DamianPPD/Knowledge-Capsule/releases/tag/v2.0.0). The previous plugin cannot automatically read newer browser entries.
+
+[GitHub Issues](https://github.com/DamianPPD/Knowledge-Capsule/issues) · [Weryfikacja / Verification](RELEASE-VERIFICATION.md)

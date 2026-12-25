@@ -45,7 +45,7 @@ export async function readJson(req: IncomingMessage, limit = 32_768): Promise<Re
 
 export type LocalRequest = {req: IncomingMessage; res: ServerResponse; origin: string; route: string; query: URLSearchParams};
 
-export async function startLocal(handler: (ctx: LocalRequest) => Promise<void>, safeCode: (error: unknown) => string) {
+export async function startLocal(handler: (ctx: LocalRequest) => Promise<void>, safeCode: (error: unknown) => string, port=0) {
  const prefix = '/'+randomBytes(32).toString('hex')+'/';
  let origin = '';
  let host = '';
@@ -89,7 +89,7 @@ export async function startLocal(handler: (ctx: LocalRequest) => Promise<void>, 
  server.maxConnections = 32;
  await new Promise<void>((resolve, reject) => {
   server.once('error', reject);
-  server.listen(0, '127.0.0.1', () => { server.removeListener('error', reject); resolve(); });
+  server.listen(port, '127.0.0.1', () => { server.removeListener('error', reject); resolve(); });
  });
  const address = server.address();
  if (!address || typeof address === 'string') throw Error('LOCAL_SERVER_UNAVAILABLE');

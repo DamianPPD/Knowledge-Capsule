@@ -1,0 +1,4 @@
+84b6326927c362b081bf15791d928b0242c27b7bfe34139a782fbeed7457a69b  Knowledge-Capsule-2.1.0.html
+377abba47c57e261f29c020c0b1eda9be486dbd254d5e094a40681e44d6d7ff9  Knowledge-Capsule-2.1.0.zip
+fcef14dad3f325e846d3e1b0362b749525f291d03653a275fb9e80e0969bea44  Knowledge-Capsule-Hub-1.1.0.zip
+90e31746e516c39feec777b27f6ea0c41438bca8a65db4d18f8419a80d8bb49c  Knowledge-Capsule-Plugin-1.1.0.zip

@@ -1,75 +1,61 @@
 <!doctype html>
 <html lang="pl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="description" content="Kapsuła Wiedzy / Knowledge Capsule. Lokalna biblioteka rozmów, czytnik HTML offline i wtyczka LM Studio dla Windows.">
-  <link rel="icon" href="assets/knowledge-capsule-logo.png" type="image/png">
-  <title>Kapsuła Wiedzy / Knowledge Capsule</title>
-  <style>
-    :root {
-      font-family: system-ui, sans-serif;
-      color-scheme: dark;
-      color: #edf4fb;
-      background: #0e1722;
-      --line: #324559;
-      --muted: #b5c4d3;
-      --accent: #83e1ce;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; padding: clamp(18px, 5vw, 62px); line-height: 1.55; }
-    main {
-      width: min(100%, 780px);
-      margin: 0 auto;
-      padding: clamp(20px, 5vw, 44px);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: #162333;
-    }
-    header { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; }
-    .logo { display: block; width: 68px; height: 68px; object-fit: contain; }
-    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.08; }
-    h1 span { display: block; font-size: .57em; letter-spacing: .015em; color: var(--accent); margin-top: 7px; }
-    p { margin-block: 15px; color: var(--muted); }
-    nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 26px 0; }
-    nav a {
-      min-width: 0;
-      padding: 11px 14px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      text-decoration: none;
-      background: #1b2b3d;
-      color: inherit;
-      font-weight: 650;
-    }
-    nav a small { display: block; font-size: .82rem; color: var(--muted); font-weight: 450; }
-    nav .primary { background: #83e1ce; border-color: #83e1ce; color: #08251f; }
-    nav .primary small { color: #173b32; }
-    nav a:hover { border-color: var(--accent); }
-    nav .primary:hover { background: #a1efdf; }
-    a:focus-visible { outline: 2px solid #c5f5eb; outline-offset: 3px; }
-    footer { border-top: 1px solid var(--line); padding-top: 14px; color: var(--muted); font-size: .88rem; }
-    footer a { color: var(--accent); text-underline-offset: .22em; }
-    @media (max-width: 530px) { nav { grid-template-columns: 1fr; } }
-  </style>
-</head>
-<body>
-  <main>
-    <header>
-      <img class="logo" src="assets/knowledge-capsule-logo.png" width="68" height="68" alt="">
-      <h1>Kapsuła Wiedzy <span lang="en">Knowledge Capsule</span></h1>
-    </header>
-    <p>Przeglądaj i porządkuj lokalne rozmowy z LM Studio w czytniku HTML offline lub we wtyczce dla Windows.</p>
-    <p lang="en">Browse and organize local LM Studio conversations in an offline HTML reader or with the Windows plugin.</p>
-    <nav aria-label="Odnośniki do projektu">
-      <a class="primary" href="https://huggingface.co/spaces/damianppd/knowledge-capsule">Oficjalna strona projektu <small lang="en">Official project site · Hugging Face</small></a>
-      <a href="demo/Demo.html">Uruchom demo <small lang="en">Launch demo · fictional chats</small></a>
-      <a href="Knowledge-Capsule.html">Otwórz czytnik HTML <small lang="en">Open the HTML reader · 2.0.0</small></a>
-      <a href="https://github.com/DamianPPD/Knowledge-Capsule">GitHub <small lang="en">Source code and documentation</small></a>
-      <a href="https://lmstudio.ai/damianppd/knowledge-capsule">Wtyczka w LM Studio Hub <small lang="en">LM Studio plugin · 1.0.0</small></a>
-    </nav>
-    <footer>Copyright (C) 2026 DamianPPD · <a href="https://github.com/DamianPPD/Knowledge-Capsule/blob/v2.0.0/LICENSE">GPL-3.0-or-later</a></footer>
-  </main>
-</body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapsuła Wiedzy 2.1.0 · Knowledge Capsule</title>
+<meta name="description" content="Knowledge Capsule 2.1.0 | Offline HTML reader and Windows plugin 1.1.0 for LM Studio · Kapsuła Wiedzy">
+<link rel="icon" href="assets/knowledge-capsule-logo.png">
+<style>
+*{box-sizing:border-box}html{--bg:#0e171f;--fg:#e9f4f8;--line:#354754;--soft:#aabfce;--accent:#8be2d2;--panel:#172631;color-scheme:dark}html.light{--bg:#f4f8f9;--fg:#142d37;--line:#c4d6db;--soft:#415b64;--accent:#086c62;--panel:#fff;color-scheme:light}body{margin:auto;max-width:1140px;padding:0 24px;color:var(--fg);background:var(--bg);font:16px/1.6 system-ui,sans-serif}
+html[lang=pl] [lang=en],html[lang=en] [lang=pl]{display:none}
+nav,footer,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{padding:18px 0;border-bottom:1px solid var(--line)}nav strong{margin-right:auto;letter-spacing:.045em;font-size:15px}nav img{width:42px}
+button,a{color:var(--accent);cursor:pointer}button,.action{font:600 14px/1.4 system-ui;padding:9px 14px;text-decoration:none;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.primary{background:#88e2d2;color:#132b31;border-color:transparent}.action:hover,button:hover{border-color:var(--accent)}a:hover{text-decoration:underline}
+section,.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}section{align-items:center;padding:56px 0;grid-template-columns:1fr 1.14fr;gap:34px}
+h1,h2{line-height:1.13;letter-spacing:-.03em;margin:12px 0}h1{font-size:clamp(34px,4.2vw,52px)}h2{font-size:24px}p,footer{color:var(--soft)}p{margin:12px 0 22px}.eyebrow{letter-spacing:.1em;color:var(--accent);font-weight:700;font-size:12px;text-transform:uppercase}main img{display:block;width:100%;border-radius:12px;border:1px solid var(--line)}article{background:var(--panel);padding:24px;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column}article a{margin-top:auto}aside{padding:28px 0 4px;max-width:880px}footer{border-top:1px solid var(--line);padding:20px 0 32px;font-size:14px}footer span{margin-right:auto}
+@media(max-width:800px){section,.grid{grid-template-columns:1fr}section{padding:30px 0;gap:22px}nav{gap:7px}nav strong{font-size:13px}body{padding:0 14px}nav img{width:33px}button{padding:7px 10px}}
+</style>
+<nav><img src="assets/knowledge-capsule-logo.png" alt=""><strong>Knowledge Capsule</strong><button id="theme" aria-label="Motyw / Theme">☀</button><button id="language">EN</button></nav>
+<main>
+<section>
+<div>
+<div class="eyebrow">Knowledge Capsule 2.1.0</div>
+<h1><span lang="pl">Wróć do rozmowy, której szukasz.</span><span lang="en">Find the chat you need again.</span></h1>
+<p lang="pl">Przeszukuj rozmowy z LM Studio, porównuj zapisane wersje i dodawaj notatki. Zapisz ważny fragment do pliku lub wydrukuj rozmowę do PDF.</p>
+<p lang="en">Search your LM Studio chats, compare saved versions and add notes. Save an important passage to a file or print a conversation to PDF.</p>
+<div class="actions"><a class="action primary" href="demo/Demo.html"><span lang="pl">Wypróbuj demo</span><span lang="en">Try the demo</span> ↗</a><a class="action" id="guide" href="https://github.com/DamianPPD/Knowledge-Capsule/blob/main/docs/Instrukcja-PL.md"><span lang="pl">Instrukcja</span><span lang="en">User guide</span></a></div>
+</div>
+<a id="full" href="screenshots/plugin.png"><img id="shot" src="screenshots/plugin.png" alt="LM Studio · Knowledge Capsule 1.1.0"></a>
+</section>
+<div class="grid">
+<article><div class="eyebrow">LM Studio · Windows · 1.1.0</div><h2 lang="pl">Otwórz aktualne rozmowy</h2><h2 lang="en">Open current conversations</h2>
+<p lang="pl">Poproś model o otwarcie Kapsuły. Karta pobierze dane raz i będzie działać offline. Kopię tworzysz osobno w trybie zarządzania.</p><p lang="en">Ask your model to open Knowledge Capsule. The tab loads its data once, then works offline. Create a backup separately in management mode.</p>
+<a href="https://github.com/DamianPPD/Knowledge-Capsule/raw/main/downloads/2.1.0/Knowledge-Capsule-Plugin-1.1.0.zip"><span lang="pl">Pobierz wtyczkę</span><span lang="en">Download plugin</span> · ZIP ↓</a></article>
+<article><div class="eyebrow">HTML · Offline · 2.1.0</div><h2 lang="pl">Czytaj z pliku lub kopii</h2><h2 lang="en">Read a file or a backup</h2>
+<p lang="pl">Otwórz lokalny plik HTML w przeglądarce i wskaż rozmowy. Czytnik działa bez instalacji i bez uruchamiania LM Studio.</p><p lang="en">Open the local HTML file in a browser and select your chats. Use it without installation or a running copy of LM Studio.</p>
+<a href="https://github.com/DamianPPD/Knowledge-Capsule/raw/main/downloads/2.1.0/Knowledge-Capsule-2.1.0.zip"><span lang="pl">Pobierz czytnik i demo</span><span lang="en">Download reader and demo</span> · ZIP ↓</a></article>
+</div>
+<aside><h2 lang="pl">Jak zobaczyć nowe rozmowy?</h2><h2 lang="en">How do I see new chats?</h2>
+<p lang="pl">Wybierz <b>Kopiuj polecenie</b> i wyślij je w LM Studio. Nowa karta pokaże aktualne dane. Starsza zostanie do porównania. F5 przerwie podgląd, bo po wczytaniu rozmów wtyczka zamyka połączenie.</p>
+<p lang="en">Select <b>Copy command</b> and send it in LM Studio. A new tab shows current data. Keep the older tab open for comparison. F5 ends the preview because the plugin closes the connection after loading the chats.</p>
+</aside>
+<a id="htmlview" href="screenshots/offline-html.png"><img id="offline" src="screenshots/offline-html.png" loading="lazy" alt="HTML · Knowledge Capsule 2.1.0"></a>
+<p lang="pl">Demo i zrzuty zawierają fikcyjne rozmowy. Wtyczka 1.1.0 czeka na pełny test w LM Studio na Windows.</p><p lang="en">The demo and screenshots use fictional chats. Plugin 1.1.0 still needs a full Windows test in LM Studio.</p>
+</main>
+<footer><span>© 2026 DamianPPD · GPL-3.0-or-later</span><a href="https://github.com/DamianPPD/Knowledge-Capsule">GitHub</a><a href="https://github.com/DamianPPD/Knowledge-Capsule/blob/main/docs/RELEASE-NOTES-v2.1.0.md">2.1.0</a><a href="https://lmstudio.ai/damianppd/knowledge-capsule">LM Studio Hub</a><a href="https://huggingface.co/spaces/damianppd/knowledge-capsule">Hugging Face</a></footer>
+<script>
+const root=document.documentElement, el=id=>document.getElementById(id);
+function language(lang){
+ root.lang=lang;
+ el('language').textContent=lang==='pl'?'EN':'PL';
+ el('guide').href='https://github.com/DamianPPD/Knowledge-Capsule/blob/main/docs/'+(lang==='pl'?'Instrukcja-PL':'User-Guide-EN')+'.md';
+}
+language(navigator.language.startsWith('pl')?'pl':'en');
+el('language').onclick=()=>language(root.lang==='pl'?'en':'pl');
+el('theme').onclick=()=>{
+ const light=root.classList.toggle('light');
+ el('theme').textContent=light?'☾':'☀';
+ el('full').href=el('shot').src=light?'screenshots/plugin-jasny.png':'screenshots/plugin.png';
+ el('htmlview').href=el('offline').src=light?'screenshots/offline-jasny.png':'screenshots/offline-html.png';
+}
+</script>
 </html>

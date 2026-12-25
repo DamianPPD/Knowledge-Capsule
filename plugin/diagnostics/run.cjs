@@ -10,7 +10,7 @@ const { inspectArchiveSource, openArchive, saveManualBackup, archiveErrorCode } 
 
 const project = path.resolve(__dirname,'..');
 const token = new Date().toISOString().replace(/[:.]/g,'-')+'-'+randomUUID().slice(0,8);
-const filename = 'DIAGNOSTYKA-1.0.0-'+token;
+const filename = 'DIAGNOSTYKA-1.1.0-'+token;
 
 function contains(parent, child) {
  const rel = path.relative(parent,child);
@@ -68,7 +68,7 @@ async function main() {
   if (['OBSERVATION','RESULT'].includes(event.stage)) console.log(event.stage+' '+event.result);
  };
  try {
-  console.log('Knowledge Capsule Plugin 1.0.0 | '+process.platform+' '+process.arch+' | '+process.version);
+  console.log('Knowledge Capsule Plugin 1.1.0 | '+process.platform+' '+process.arch+' | '+process.version);
   console.log('Tryb odczytu: rzeczywiste rozmowy, dwie kontrole bajtow w kazdej probie.');
   readState = await inspectArchiveSource(source,report) ? 'PASS' : 'FAIL';
   if (testWrite) {

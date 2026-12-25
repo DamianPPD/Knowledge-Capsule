@@ -9,7 +9,8 @@ import { LOG_LABEL, OFFLINE_VERSION } from './version';
 import { formatConversation } from './exportText';
 import { archiveErrorCode, checkedFolderShortcut, diskUsage, saveManualBackup } from './archive';
 import type { ArchiveEvent } from './archiveTrace';
-import { ACTIVE_HTML } from './activeReader';
+import {cardKey,cardPort} from './session';
+import { ACTIVE_HTML, CARD_HTML } from './activeReader';
 import { Catalog } from './catalog';
 import { HttpError, html, json, readBytes, readJson, startLocal } from './localHttp';
 import type { ArchivePaths, IndexProgress, ListQuery, Range } from './libraryTypes';
@@ -75,6 +76,8 @@ function writeChunk(res: ServerResponse, chunk: string): Promise<boolean> {
 
 
 export type ReaderOptions = {
+ mode?: 'card'|'manage';
+ keyDir?: string;
  authorize: () => Promise<boolean>;
  openFolder: (folder: string) => Promise<void>;
  backup?: typeof saveManualBackup;
@@ -109,7 +112,7 @@ export async function startReader(paths: ArchivePaths, readerOptions: ReaderOpti
     const {sourceError, archiveError} = catalog.readErrors();
     if (sourceError) console.error(LOG_LABEL,'index source', sourceError);
     if (archiveError) console.error(LOG_LABEL,'index archive', archiveError);
-    if (metadata) {
+    if (metadata && !readerOptions.mode) {
      try { await metadata.reconcile(key => catalog.resolveLegacy(key)); }
      catch { console.error(LOG_LABEL,'METADATA_UNAVAILABLE'); }
     }
@@ -191,9 +194,52 @@ export async function startReader(paths: ArchivePaths, readerOptions: ReaderOpti
  }
 
  try {
+  const mode=readerOptions.mode;
+  let finish!:(reason:string)=>void;
+  const done=new Promise<string>(resolve=>{finish=resolve;});
+  const started=Date.now();
+  let sent=false, confirmed=false, pending=false, expected=-1, partial=false;
   const listener = await startLocal(async ({req,res,route,query}) => {
    if (stopping || !await readerOptions.authorize()) throw new HttpError(403, 'NOT_AUTHORIZED');
    const send = (payload: object) => json(res,200,{ok:true,...payload});
+   if(mode){
+    if(req.method==='GET' && route==='' && !sent){
+     sent=true; html(res,CARD_HTML); return;
+    }
+    if(!sent)throw new HttpError(403,'NOT_AUTHORIZED');
+    if(route==='api/finish' && req.method==='POST'){
+     res.once('finish',()=>finish('closed'));send({});return;
+    }
+    if(route==='api/bundle' && req.method==='POST' && !pending && expected<0 && (!confirmed||mode==='manage')){
+     pending=true;
+     try{
+      if(!confirmed && !await refresh())throw new HttpError(503,'INDEX_UNAVAILABLE');
+      ready();
+      const stats=catalog.stats();
+      const disk=await diskWithMetadata(diskUsage(paths,stats.snapshotBytes,stats.latestBytes,stats.snapshotAllocatedBytes));
+      const bundle=await catalog.capture();
+      if(stopping || !await readerOptions.authorize())throw new HttpError(403,'NOT_AUTHORIZED');
+      expected=bundle.items.length;
+      partial=!!(bundle.skipped||stats.archiveError||stats.sourceError);
+      send({bundle,stats,disk,until:started+600000,manage:mode==='manage',reader:READER_HTML,legacy:metadata?.exportData()??null});
+     } finally{ pending=false; }
+     return;
+    }
+    if(route==='api/confirm' && req.method==='POST' && !pending && expected>=0){
+     pending=true;
+     try{
+      const data=await readJson(req);
+      if(data.count!==expected)throw new HttpError(400,'INVALID_REQUEST');
+      expected=-1;confirmed=true;
+      const secret=await cardKey(paths.archive,readerOptions.keyDir).catch(()=>null);
+      if(mode==='card')res.once('finish',()=>finish(partial?'partial':secret?'loaded':'readonly'));
+      send({secret});
+     }finally{pending=false}
+     return;
+    }
+    if(!confirmed||mode!=='manage'||!['api/disk','api/folder','api/original','api/backup','api/rebuild','api/progress'].includes(route))
+     throw new HttpError(404,'NOT_FOUND');
+   }
    if (req.method === 'GET') {
     switch (route) {
      case '': html(res, ACTIVE_HTML); return;
@@ -415,9 +461,10 @@ export async function startReader(paths: ArchivePaths, readerOptions: ReaderOpti
     }
     default: throw new HttpError(404, 'NOT_FOUND');
    }
-  },readerErrorCode);
+  },readerErrorCode,mode?cardPort:0);
   let closing: Promise<void> | undefined;
-  return {url:listener.url,origin:listener.origin,close(){
+  return {url:listener.url,origin:listener.origin,done,close(){
+   finish("closed");
    stopping = true;
    manual.clear();
    streamingResponse?.destroy();

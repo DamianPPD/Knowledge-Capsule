@@ -68,8 +68,8 @@ async function main() {
  if (process.argv.slice(2).some(arg=>arg!=='--offline')) throw new Error('INVALID_ARGUMENT');
  outputDirectory = await checkedOutput('WYNIKI');
  const logs = await checkedOutput('LOGI');
- logFile = await fs.open(path.join(logs,'PLUGIN-1.0.0-'+token+'.log'),'wx',0o600);
- await log('Knowledge Capsule Plugin 1.0.0 · '+platform+'\n');
+ logFile = await fs.open(path.join(logs,'PLUGIN-1.1.0-'+token+'.log'),'wx',0o600);
+ await log('Knowledge Capsule Plugin 1.1.0 · '+platform+'\n');
  if (!await stage('[1/4] Preflight',process.execPath,['preflight.cjs','--launcher'],project,30_000)) return;
  try { require('node:sqlite'); } catch { throw new Error('NODE_SQLITE_UNAVAILABLE: use Node.js 24 LTS'); }
 
@@ -101,11 +101,11 @@ void (async()=>{
   for(const stage of expected) if(!reports.some(result=>result.startsWith(stage+'  '))) reports.push(stage+'  SKIP');
   const ok = reports.length===expected.length && reports.every(result=>result.endsWith('  PASS'));
   process.exitCode = ok ? 0 : 1;
-  const summary = ['Knowledge Capsule Plugin 1.0.0 · '+platform, ...reports,
+  const summary = ['Knowledge Capsule Plugin 1.1.0 · '+platform, ...reports,
    ok?'WYNIK KONCOWY: PASS':'WYNIK KONCOWY: FAIL', ''].join('\n');
   try {
    if (outputDirectory) {
-    const reportName='PLUGIN-1.0.0-'+token;
+    const reportName='PLUGIN-1.1.0-'+token;
     await fs.writeFile(path.join(outputDirectory,reportName+'.txt'),summary,{flag:'wx',mode:0o600});
     await fs.writeFile(path.join(outputDirectory,reportName+'.zip'),zipReport(reportName+'.txt',Buffer.from(summary)),{flag:'wx',mode:0o600});
    }

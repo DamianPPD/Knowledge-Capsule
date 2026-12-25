@@ -1,5 +1,6 @@
 // Copyright (C) 2026 DamianPPD
 // SPDX-License-Identifier: GPL-3.0-or-later
+import {cardCode} from './card';
 import { READER_HTML } from './reader';
 import { PLUGIN_VERSION } from './version';
 
@@ -747,6 +748,8 @@ const words = {
   backupIndexFailed: ['Zapis kopii zakończył się pomyślnie. Nie udało się zaktualizować indeksu.', 'The backup was saved, but the index could not be updated.'],
   backupIdenticalIndexFailed: ['Stan bez zmian. Aktualizacja indeksu nie powiodła się.', 'The data is unchanged. The index update failed.'],
   backupFailed: ["Nie udało się utworzyć kopii.", "Backup could not be created."],
+  backupUnconfirmed: ['Nie potwierdzono wyniku zapisu kopii.', 'The backup result could not be confirmed.'],
+  backupReconnect: ['Otwórz Kapsułę ponownie z LM Studio i sprawdź licznik kopii przed ponowieniem.', 'Open Knowledge Capsule again from LM Studio and check the backup count before trying again.'],
   noSpace: ['Za mało wolnego miejsca na dysku docelowym.', 'There is not enough free space on the destination drive.'],
   readOnly: ['Brak uprawnień do zapisu w folderze archiwum.', 'The archive folder is not writable.'],
   busy: ['Inna operacja jest w toku. Spróbuj ponownie po jej zakończeniu.', 'Another operation is in progress. Try again once it has finished.'],
@@ -781,7 +784,7 @@ const words = {
   unknown: ['Niedostępne', 'Unavailable'],
   folderOpened: ['Otwarto folder archiwum.', 'Archive folder opened.'],
   metaHeading: ['Kopia notatek i ustawień', 'Notes and settings backup'],
-  metaHelp: ["Przenieś oznaczenia i preferencje czytnika w pliku JSON.", "Transfer annotations and reader preferences in a JSON file."],
+  metaHelp: ["Notatki są w tym profilu przeglądarki. Eksportuj osobny plik JSON przed zmianą profilu lub usunięciem danych witryny.", "Notes stay in this browser profile. Export a separate JSON file before switching profiles or clearing site data."],
   exportTools: ['Zapis rozmów', 'Save conversations'],
   save: ['Zapisz', 'Save'],
   saving: ['Zapisywanie…', 'Saving…'],
@@ -814,7 +817,7 @@ const errorKeys = {
 
 const state = {
   range: 'combined', snapshot: '', view: 'all', page: 1, total: 0, pageSize: 1, rows: [], counts: null,
-  status: null, progress: {state: 'idle'}, sourceFailed: false, statusFailed: false, backupBusy: false,
+  connectionIssue: '', status: null, progress: {state: 'idle'}, sourceFailed: false, statusFailed: false, backupBusy: false,
   manualCount:0, manualBusy:false, pending: true, listError: null, detailLoading: false, detailError: null, detail: null, historyOpen: false, notesOpen: false, originals: false, globalFlags: null,
   selected: null, selectedVersion: null, notice: null, metadataReady: false, unresolved: 0,
   snapshotPage: 1, snapshotItems: [], snapshotTotal: 0, snapshotPageSize: 1, snapshotError: null, snapshotBusy: false,
@@ -831,6 +834,7 @@ const workspaceKey = 'kc-card-workspace-v1';
 let resume = null, restoring = true;
 const panelIds = ['kcManual','kcArchiveDetails','kcExport','kcConflicts','kcMetaPanel'];
 function readWorkspace() {
+  if(card)return;
   let saved;
   try { saved = JSON.parse(sessionStorage.getItem(workspaceKey) || 'null'); } catch { return; }
   if (!saved || typeof saved !== 'object') return;
@@ -854,6 +858,7 @@ function readWorkspace() {
   };
 }
 function saveWorkspace() {
+  if(card)return;
   if (restoring) return;
   try {
     const view = $('view');
@@ -903,7 +908,16 @@ function bytes(n) {
 function errorMessage(code) {
   return tx(errorKeys[code] || 'unexpected');
 }
-async function api(route, {body, signal, keepalive} = {}) {
+function recordConnectionIssue(code) {
+  if (state.connectionIssue === code) return;
+  state.connectionIssue = code;
+  renderStatus();
+}
+async function api(route, options){
+ if(!card)return online(route,options);
+ try{return await card.api(route,options)}catch(e){if(e.code&&e.name==='MetadataError')throw Error(e.code);throw e}
+}
+async function online(route, {body, signal, keepalive} = {}) {
   const options = {headers: {'X-KC-Request': '1'}, credentials: 'same-origin', cache: 'no-store', signal, keepalive};
   if (body !== undefined) {
     options.method = 'POST';
@@ -912,17 +926,33 @@ async function api(route, {body, signal, keepalive} = {}) {
   }
   let response;
   try { response = await fetch('./api/'+route, options); }
-  catch (error) { if (error.name === 'AbortError') throw error; throw new Error('CONNECTION'); }
+  catch (error) {
+    if (error.name === 'AbortError') throw error;
+    recordConnectionIssue('CONNECTION');
+    throw new Error('CONNECTION');
+  }
   let result;
   try { result = await response.json(); }
-  catch { throw new Error(response.status === 401 || response.status === 403 ? 'NOT_AUTHORIZED' : 'SERVER_ERROR'); }
-  if (!response.ok || !result.ok) throw new Error(result.code || 'SERVER_ERROR');
+  catch {
+    if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+    if (response.status === 401 || response.status === 403) {
+      recordConnectionIssue('NOT_AUTHORIZED');
+      throw new Error('NOT_AUTHORIZED');
+    }
+    throw new Error('SERVER_ERROR');
+  }
+  if (!response.ok || !result.ok) {
+    if (result.code === 'NOT_AUTHORIZED') recordConnectionIssue(result.code);
+    throw new Error(result.code || 'SERVER_ERROR');
+  }
+  recordConnectionIssue('');
   return result;
 }
 function operation(key, values, error) {
   if(key==='backupWorking'){renderStatus();return;}
   if(error) {
-    kcToast('error',tx(key,values),errorMessage(error),error,'archive');
+    const message = key === 'backupUnconfirmed' ? tx('backupReconnect') : errorMessage(error);
+    kcToast('error',tx(key,values),message,error,'archive');
     return;
   }
   const kind=key==='backupDone'?'success':key==='backupIndexFailed'||key==='backupIdenticalIndexFailed'?'warning':'info';
@@ -1062,7 +1092,8 @@ function renderStatus() {
   $('kcAvailableCount').textContent = ready && !stats?.archiveError ? number(stats?.combinedChats) : '—';
   $('kcConflicts').hidden = !state.unresolved;
   const protection = $('kcProtection');
-  if (state.statusFailed) protection.textContent = tx('statsUnavailable');
+  if (state.connectionIssue) protection.textContent = errorMessage(state.connectionIssue);
+  else if (state.statusFailed) protection.textContent = tx('statsUnavailable');
   else if (stats?.archiveError) protection.textContent = tx('partialArchive') + ' [' + stats.archiveError + ']';
   else if (stats?.sourceError && !unavailable) protection.textContent = tx('partialSource') + ' [' + stats.sourceError + ']';
   else if (!ready || unavailable || !Number.isFinite(stats?.liveCount)) protection.textContent = '';
@@ -1100,6 +1131,7 @@ function renderStatus() {
   $('kcBackupsFolder').disabled=!disk?.archive;
   $('notice').textContent = noticeText(state.notice) || (state.unresolved ? tx('unresolved', {count: number(state.unresolved)}) : '');
   if ($('kcArchiveDetails').open) renderDisk();
+  if(card)card.banner();
   updateExport();
 }
 function sourceMissing(stats) {
@@ -1309,6 +1341,7 @@ function editMeta(chat) {
   const dirty=()=>area.value!==(actual().note??'') || category.value.trim()!==(actual().category??'');
   let pending=false;
   let failed=false;
+  let stale=false;
   function recordDraft(baseline=noteDrafts.get(id)?.original??actual()){
     if(dirty())noteDrafts.set(id,{note:area.value,category:category.value,original:baseline});
     else noteDrafts.delete(id);
@@ -1317,9 +1350,9 @@ function editMeta(chat) {
     const note=actual().note;
     summary.textContent=tr(note?'▤ Notatki •':'▤ Notatki');
     summary.classList.toggle('hasnote',Boolean(note));
-    area.disabled=category.disabled=!state.metadataReady||pending;
-    save.disabled=!state.metadataReady||pending||!dirty();
-    clear.disabled=!state.metadataReady||pending||!(note||area.value);
+    area.disabled=category.disabled=(!state.metadataReady&&!card)||pending;
+    save.disabled=stale||!state.metadataReady||pending||!dirty();
+    clear.disabled=stale||!state.metadataReady||pending||!(note||area.value);
     const since=noteSavedAt.get(id);
     const saved=since!==undefined&&performance.now()-since<3000;
     kcUpdateNoteStatus(status,pending?'pending':failed?'error':dirty()?'dirty':saved?'success':note?'stored':'empty');
@@ -1336,7 +1369,7 @@ function editMeta(chat) {
     pending=true;failed=false;paint();
     const ok=await setMeta(chat,patch,before);
     pending=false;
-    if(!ok){failed=true;paint();return;}
+    if(!ok){failed=true;paint();if(card&&noteDrafts.has(id)&&active?.entityId===id&&(before.note!==actual().note||before.category!==actual().category))renderDetail();return;}
     if(clearOnly)area.value='';
     if(!clearOnly)category.value=label;
     recordDraft(actual());
@@ -1352,11 +1385,29 @@ function editMeta(chat) {
     await update(true);
   };
   kcNoteActions(status,clear,save,bar);wrapper.append(area,categoryLabel,bar);
+  if(card){
+    const txt=node('button',kcText('Pobierz TXT','Download TXT'),'metaclear');
+    txt.onclick=()=>card.download('Note.txt','\uFEFF'+area.value);
+    bar.insertBefore(txt,clear.parentElement===bar?clear:null);
+  }
   if(draft&&(draft.original.note!==(entry.note??null)||draft.original.category!==(entry.category??null))){
     const current=node('p',tx('storedNote')+': '+(entry.note||tr('Brak notatki.')));
     const rebase=node('button',tx('continueDraft'),'metaclear');
     rebase.type='button';
     rebase.onclick=()=>{recordDraft(actual());failed=false;paint();current.remove();rebase.remove();area.focus();};
+    if(card){
+     stale=true;save.disabled=true;
+     save.onclick=()=>{};
+     clear.disabled=true;clear.onclick=()=>{};
+     const warn=node('strong',kcText('Zapis zmienił się w innej karcie. Pobierz szkic przed zastąpieniem.','The saved text changed in another tab. Download your draft before replacing it.'));
+     rebase.textContent=kcText('Wczytaj zapis zamiast szkicu','Replace draft with saved text');
+     rebase.onclick=async()=>{
+      if(await kcDialog({title:kcText('Zastąpić szkic?','Replace draft?'),body:kcText('Szkic tej notatki zostanie usunięty.','This draft will be discarded.'),accept:kcText('Wczytaj','Load')})){
+       await loadMetadata();noteDrafts.delete(id);renderDetail();
+      }
+     };
+     wrapper.append(warn);
+    }
     wrapper.append(current,rebase);
   }
   panel.append(summary,wrapper);paint();return panel;
@@ -1412,6 +1463,7 @@ function renderHistory() {
   if (dock) dock.after(panel); else view.prepend(panel);
 }
 async function downloadOriginal(chat) {
+ if(card)return card.original(chat);
  try {
   const response=await fetch('./api/original-json',{
    method:'POST',credentials:'same-origin',cache:'no-store',
@@ -1446,6 +1498,7 @@ function fileActions(chat) {
   button.setAttribute('aria-label',tx(key)); button.title=tx(key);
   button.innerHTML=fileIcons[icon];
   button.onclick=async()=>{
+   if(card&&!card.manage)return card.diskGuide();
    button.disabled=true;
    try {
     const result=await api('original',{body:{id:chat.id,action}});
@@ -1761,39 +1814,39 @@ async function backup() {
     await monitor();
     if ($('kcArchiveDetails').open) void loadFullDisk();
   } catch (error) {
-    operation('backupFailed', {}, error.message);
+    operation(error.message === 'CONNECTION' ? 'backupUnconfirmed' : 'backupFailed', {}, error.message);
     if (error.message === 'SOURCE_UNAVAILABLE') await loadStatus();
   } finally { state.backupBusy = false; renderStatus(); }
 }
 
 const helpCopy = {
   start: [
-    ['Pierwsze kroki', 'Otwórz Kapsułę Wiedzy z LM Studio. Domyślnie zobaczysz wszystkie dostępne rozmowy. F5 przywraca stan karty. Turkusowy znacznik obok logo oznacza Wtyczkę LM Studio. Bursztynowy znacznik oznacza samodzielny czytnik HTML. Panel Wczytaj rozmowy pozwala wskazać pliki, folder lub przeciągnąć pliki JSON. To osobne, tymczasowe źródło ważne do zamknięcia lokalnej sesji.', 'Wybierz źródło nad listą rozmów. „Wszystkie dostępne rozmowy” łączą bieżące źródło z historią i zawierają wcześniej zapisane rozmowy usunięte z LM Studio.'],
-    ['Getting started', 'Open Knowledge Capsule from LM Studio. The default is all available chats. Reload to restore the tab. The teal badge identifies the LM Studio plugin. An amber badge identifies the standalone HTML reader. Use Load conversations to choose files, choose a folder, or drop JSON files. The temporary source lasts until the local session closes.', 'Choose a source above the list. “All available chats” combines the current folder with the archive and includes saved chats later deleted from LM Studio.'],
+    ['Pierwsze kroki', 'Każde otwarcie pobiera aktualny stan zapisanych rozmów. Po zakończeniu sesji nadal możesz czytać, wyszukiwać i dodawać notatki. F5 przerwie widok. Wybierz Kopiuj polecenie i wklej je do LM Studio, aby otworzyć nową kartę.'],
+    ['Getting started', 'Each new tab loads the latest saved chats. Read, search and annotate after the session ends. F5 interrupts this view. Select Copy command and paste it into LM Studio to open a fresh tab.'],
   ],
   copies: [
-    ['Kopie archiwum', 'Utwórz kopię zapasową zapisuje cały bieżący zestaw plików LM Studio. Możesz to zrobić w każdym widoku. Jeżeli ostatnia pełna kopia ma te same dane, nie powstanie kolejna. Liczniki Aktualne rozmowy i Kopie otwierają właściwe foldery.', 'Wybierz konkretną kopię według daty i godziny lub otwórz historię pod tytułem rozmowy. Historia grupuje identyczną treść. Oryginalne zapisy pokazują daty i pliki. Ikony folderu i kopiowania obok pliku wskazują go w Eksploratorze Windows lub kopiują ścieżkę. Przeglądarka nie pokazuje pełnej ścieżki ręcznie wybranych plików.'],
-    ['Archive backups', 'Create backup saves the full current set of LM Studio files from any view. Matching data produces no additional backup. The Current chats and Backups counters open their configured folders.', 'Choose a backup by date and time or open the history below a chat title. History groups identical content. Original records shows each file and date. The folder and copy icons select the file in Windows Explorer or copy the path. Manually picked files have no full path available to the browser.'],
+    ['Kopie archiwum', 'Kopie i pliki pokazują polecenie manage_knowledge_capsule. Wklej je w LM Studio, a w nowej karcie wybierz Utwórz kopię. Operacja obejmuje cały folder źródłowy. Identyczny zestaw nie tworzy drugiej kopii. Zakończ zarządzanie po pracy.'],
+    ['Archive backups', 'Backups & files shows a command for manage_knowledge_capsule. Paste it in LM Studio and click Create backup in the new tab. This covers the entire source. Identical sets are skipped. Finish managing when done.'],
   ],
   library: [
     ['Rozmowy i ikony', 'Wyszukiwarka obejmuje cały wybrany zakres, także rozmowy z innych stron listy. Strzałki obok licznika przechodzą pomiędzy wynikami w aktualnie otwartej treści. Enter przechodzi do następnego wyniku, Shift+Enter do poprzedniego, a Esc czyści frazę.', 'Gwiazdka dodaje rozmowę do ulubionych, ołówek zmienia tytuł, oko ukrywa lub przywraca rozmowę, a kartka otwiera notatki. Kafelki nad listą przełączają wszystkie rozmowy, ulubione i ukryte. Sylwetka oznacza użytkownika, a mózg asystenta. Obok ikony asystenta znajduje się rozpoznana nazwa modelu.'],
     ['Chats and icons', 'Search covers the entire selected source, including chats on other pages. The arrows beside the counter move between matches in the open content. Enter goes to the next match, Shift+Enter to the previous, and Esc clears the query.', 'Use the star for favorites, the pencil to rename, the eye to hide or restore, and the note icon to open notes. The tiles above the list switch between all chats, favorites and hidden chats. The person icon marks the user and the brain marks the assistant. The identified model appears beside the assistant icon.'],
   ],
   notes: [
-    ['Notatki', 'Rozwiń Notatki pod tytułem rozmowy lub użyj ikony kartki na liście. Wpisz treść lub kategorię i kliknij Zapisz. Notatka zapisana opisuje bieżący stan. Potwierdzenie nowego zapisu znika po około trzech sekundach, a niezapisany szkic pozostaje po zmianie rozmowy. Aby zakreślić fragment konkretnej treści, zaznacz go w jednej wiadomości i wybierz kolor.'],
-    ['Notes', 'Open Notes below the chat title or use the note icon in the list. Edit the text or category and select Save. Saved note describes the stored data. A confirmed save appears briefly and unsaved drafts remain available when switching conversations. To highlight one content version, select text within a message and choose a color.'],
+    ['Notatki', 'Kliknij Zapisz. Notatki są przechowywane w tym profilu przeglądarki. Użyj Kopii notatek i ustawień przed zmianą profilu lub komputera. Starsza karta nie nadpisze zmienionej notatki. Pobierz szkic jako TXT przed jego zastąpieniem.'],
+    ['Notes', 'Click Save. Notes are kept in this browser profile. Export notes and preferences before switching profiles or computers. Stale edits are blocked. Download a draft as TXT before replacing it.'],
   ],
   export: [
     ['Druk i eksport', 'W „Zapis rozmów” wybierz otwartą wersję, wyniki listy, ulubione lub całą bibliotekę. Eksport TXT i Markdown pomija ukryte według wskazanego zakresu. Przycisk „Drukuj / PDF” na górnym pasku dotyczy otwartej wersji. Obok ustawisz rozmiar tekstu na papierze.', 'Ikona obok sekcji Oryginalny JSON pobiera plik aktualnie otwartej wersji.', 'Ustaw rozmiar tekstu, skalę, język i motyw na górnym pasku. Uchwyt między panelami obsługuje przeciąganie, dwuklik oraz strzałki po ustawieniu fokusu.'],
     ['Printing and export', 'In “Save conversations”, select the open chat, current results, favorites or the whole library. TXT and Markdown follow the selected hidden-chat option. The top-bar “Print / PDF” prints the open version. Adjust print text size beside it.', 'Use the icon beside Original JSON to download the file for the open version.', 'Choose text size, zoom, language and theme in the top toolbar. Drag or double-click the handle between the panels to adjust their widths, or focus it and use the arrow keys.'],
   ],
   backup: [
-    ['Zabezpieczenie danych', 'Grupa kopii na górnym pasku podaje liczbę nowych i zmienionych rozmów. „Dane i archiwum” pokazują lokalizacje, rozmiary, wolne miejsce i ostatnią kopię. Stamtąd pobierzesz czytnik offline, który otwiera zapisane kopie bez aktywnej wtyczki.', 'Jeśli masz notatki w TEST 9.9, otwórz stary plik HTML w tej samej przeglądarce i lokalizacji. Wyeksportuj notatki w sekcji „Kopia notatek i ustawień”, a następnie zaimportuj je tutaj. Starszy eksport obejmuje adnotacje. Ustawienia wyglądu i język ustaw ponownie w sekcji Ustawienia i pomoc. Zachowaj plik z eksportem.'],
-    ['Protecting your data', 'The backup group in the top bar gives the counts of new and changed chats. “Data and archive” shows locations, sizes, free space and the latest backup. Download the offline reader there to open saved backups without the plugin running.', 'For TEST 9.9 notes, open the older HTML in the same browser and location. Export your notes under “Notes and settings backup”, then import them here. The older export includes annotations. Set the appearance and language again under Settings and help. Keep the export file.'],
+    ['Zabezpieczenie danych', 'Kopie rozmów i eksport notatek to dwie osobne czynności. Chroń oba zbiory. Nowy zapis notatek wymaga danych tej witryny i lokalnego pliku klucza. Zachowaj osobną kopię JSON notatek.'],
+    ['Protecting your data', 'Chat backups and notes exports are separate. Protect both. Saved annotations require the site data and a local key file. Keep a separate notes JSON export.'],
   ],
   issues: [
-    ['Rozwiązywanie problemów', 'Potwierdzenia możesz anulować klawiszem Escape. Powiadomienia pojawiają się w prawym dolnym rogu, a błędy pozostają do ręcznego zamknięcia.', 'Gdy folder LM Studio jest niedostępny, wybierz zapisane rozmowy z archiwum. W razie utraty połączenia otwórz Kapsułę ponownie z LM Studio lub skorzystaj z pobranego czytnika offline.', 'Jeżeli indeks jest niedostępny, rozwiń „Dane i archiwum” i wybierz „Odbuduj indeks”. Czas pracy zależy od liczby kopii. Jeżeli strona zgłasza brak miejsca, sprawdź dysk docelowy. Przy błędzie zapisu rozwiń szczegóły komunikatu. DIAGNOSTYKA-WINDOWS.cmd sprawdza stabilność źródła bez zapisu do biblioteki.'],
-    ['Troubleshooting', 'Press Escape to cancel a confirmation. Notifications appear at the lower right, and errors remain until dismissed.', 'If the LM Studio folder is unavailable, choose saved chats from the archive. If the connection drops, open Knowledge Capsule again from LM Studio or use the offline reader you downloaded.', 'If the index is unavailable, expand “Data and archive” and select “Rebuild index”. The time required depends on the number of backups. For a space error, check the destination drive. Open the backup message details. DIAGNOSTYKA-WINDOWS.cmd checks source stability without writing to the library.'],
+    ['Rozwiązywanie problemów', 'Brak połączenia po F5 oznacza, że adres wygasł. Poproś LM Studio o ponowne wywołanie open_knowledge_capsule. Przy niepełnym odczycie sprawdź foldery i dostępne miejsce.'],
+    ['Troubleshooting', 'A connection error after F5 means the address expired. Ask LM Studio to call open_knowledge_capsule again. Check folders and free space if a transfer is incomplete.'],
   ],
 };
 function localize() {
@@ -1839,7 +1892,7 @@ function clearSearch() { $('search').value = ''; applySearch(true); $('search').
 
 $('snapshot').onchange = onSnapshotOptions;
 $('kcOpenArchives').onclick = () => changeSource('archives');
-$('kcBackup').onclick = backup;
+$('kcBackup').onclick = ()=>card&&!card.manage?card.diskGuide():backup();
 $('kcArchiveDetails').ontoggle = () => {
  saveWorkspace();
  if (!$('kcArchiveDetails').open) return;
@@ -1854,6 +1907,7 @@ $('kcConflicts').ontoggle = () => { saveWorkspace(); if ($('kcConflicts').open) 
 $('kcExport').ontoggle = $('kcManual').ontoggle = $('kcMetaPanel').ontoggle = saveWorkspace;
 for (const [id,kind] of [['kcOpenFolder','archive'],['kcSourceFolder','source'],['kcBackupsFolder','backups']]) {
  $(id).onclick=async()=>{
+  if(card&&!card.manage)return card.diskGuide();
   $(id).disabled=true;
   try { await api('folder',{body:{kind}}); }
   catch(error) { kcToast('error',kcText('Nie udało się otworzyć folderu','Could not open the folder'),errorMessage(error.message),error.message); }
@@ -1861,6 +1915,7 @@ for (const [id,kind] of [['kcOpenFolder','archive'],['kcSourceFolder','source'],
  };
 }
 $('kcRebuild').onclick = async () => {
+  if(card&&!card.manage)return card.diskGuide();
   if (progressTask || !await kcDialog({title:tx('rebuild'),body:tx('rebuildConfirm'),accept:tx('rebuild'),kind:'warning'})) return;
   state.progress = {state: 'indexing', total: 0, processed: 0};
   listPending();
@@ -1935,6 +1990,7 @@ $('export').onclick = async () => {
       range:state.range,view:state.view,q:$('search').value.trim()};
     if (scope === 'active') body.id=active?.id;
     if (state.range === 'snapshot') body.snapshot=state.snapshot;
+    if(card){card.exportFile(body);notice('exportStarted');return}
     const {ticket} = await api('prepare-export',{body});
     const link = node('a');
     link.href='./download?ticket='+encodeURIComponent(ticket); link.download='';
@@ -2068,7 +2124,7 @@ async function importFiles(input){
    const q=new URLSearchParams({name:file.name,modified:String(file.lastModified)});
    let response;
    try {
-    response=await fetch('./api/manual-file?'+q,{method:'POST',headers:{'X-KC-Request':'1','Content-Type':'application/octet-stream'},body:file});
+    response=card?await card.add(file):await fetch('./api/manual-file?'+q,{method:'POST',headers:{'X-KC-Request':'1','Content-Type':'application/octet-stream'},body:file});
    } catch {stopped=true;break;}
    if(response.status===403 || response.status===404){stopped=true;break;}
    if(response.status===413){stats.limited++;continue;}
@@ -2149,6 +2205,20 @@ $('view').addEventListener('scroll', () => {
 window.addEventListener('pagehide', () => { saveWorkspace(); flushReading(); });
 $('kcListScroll').addEventListener('scroll',saveWorkspace,{passive:true});
 
+async function boot(){
+if(card){
+ document.querySelector('main').inert=true;
+ try{await card.capture(true)}
+ catch(e){
+  $('cardState').textContent=kcText('Odczyt przerwany. Otwórz Kapsułę ponownie w LM Studio.','Transfer interrupted. Reopen Knowledge Capsule from LM Studio.');
+  $('cardCopy').textContent=kcText('Kopiuj polecenie','Copy command');
+  $('cardCopy').onclick=()=>navigator.clipboard.writeText('Call open_knowledge_capsule now to open a fresh tab.');
+  $('kcEmpty').textContent=$('cardState').textContent;
+  void online('finish',{body:{}}).catch(()=>{});
+  return;
+ }
+ document.querySelector('main').inert=false;
+}
 readWorkspace(); applyScale(); localize();
 const startupIndex = monitor('refresh', {reload: false});
 const startupMetadata = loadMetadata().catch(error => notice('metaUnavailable', {}, error.message));
@@ -2157,6 +2227,18 @@ void Promise.all([startupIndex, startupMetadata]).then(async () => {
   if ($('kcConflicts').open) void loadConflicts();
   await loadList();
 });
+}
+void boot();
 `;
 
-export const ACTIVE_HTML = shell() + '<script>\n' + browserSupport + '\n' + commonUI + '\n' + browserApp + '\n</script></html>';
+const cardHeader=`<section class="noprint" id="cardStatus" aria-live="polite">
+ <div><strong id="cardState">Wczytywanie… / Loading…</strong><span id="cardHint"></span><strong id="cardWarning"></strong></div>
+ <button type="button" id="cardEnd" hidden></button><button type="button" id="cardCopy">LM Studio</button></section>`;
+const cardStyle=`#cardStatus{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:7px 0 0;border-top:1px solid var(--line);margin-top:5px;font-size:12px}
+#cardStatus>div{flex:1 1 270px}#cardState{color:var(--accent);margin-right:12px}#cardWarning:not(:empty){display:block;color:var(--text);font-weight:bold}
+#cardStatus button{padding:6px 11px;font-size:12px}#cardCopy{background:var(--accent);color:var(--bg);font-weight:700}
+#view .notepanel .notebar{align-self:stretch;flex-wrap:wrap}#view .notepanel .notestatus{margin-right:auto}
+@media print{#cardStatus{display:none!important}}`;
+const scripts=(code:string)=>'<script>\n'+browserSupport+'\n'+commonUI+'\n'+code+'\n'+browserApp+'\n</script></html>';
+export const ACTIVE_HTML=shell()+scripts('const card=null;');
+export const CARD_HTML=shell().replace('</header>',cardHeader+'</header>').replace('</style>',cardStyle+'</style>')+scripts(cardCode);

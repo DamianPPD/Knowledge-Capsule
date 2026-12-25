@@ -1,17 +1,17 @@
-# Prywatność / Privacy
+# Prywatność / Privacy · 2.1.0
 
 ## Polski
 
-Kapsuła przechowuje rozmowy i kopie lokalnie. Po zatwierdzeniu dostępu wtyczka czyta wskazany folder rozmów i datowane kopie. Lokalny indeks SQLite oraz notatki znajdują się w katalogu danych Kapsuły. Preferencje ścieżek i zgody są lokalne. Wtyczka udostępnia czytnik na interfejsie pętli zwrotnej i sprawdza bieżącą zgodę. Kopię tworzy wyłącznie polecenie użytkownika.
+Po zatwierdzeniu folderów wtyczka 1.1.0 czyta rozmowy oraz archiwum i aktualizuje lokalny indeks SQLite. Narzędzie zwraca modelowi status. Przekazuje dane do przeglądarki przez lokalny adres 127.0.0.1. Po potwierdzeniu odbioru zwykła karta działa samodzielnie. Zarządzanie umożliwia dostęp do zatwierdzonych folderów do 10 minut. Kopia rozmów wymaga kliknięcia. Zmiana zgody nie usuwa już przekazanych danych, kopii ani eksportów. Po pracy zamknij wszystkie karty.
 
-Samodzielny czytnik korzysta z plików wybranych w przeglądarce. Notatki i preferencje mogą być zachowane w lokalnym magazynie przeglądarki. Oba czytniki pozwalają pobrać oryginalne bajty wskazanej wersji w ramach zatwierdzonego źródła. Pobrany plik może zawierać rzeczywistą treść rozmowy, modele, metadane i zapisane rozumowanie. Narzędzie otwarcia w LM Studio zwraca status i nie wysyła treści rozmowy do modelu.
+Wtyczka używa IndexedDB do przechowywania metadanych, w tym notatek, w profilu przeglądarki. Rekordy są szyfrowane AES-GCM. Klucz dla danej ścieżki archiwum oraz ustawienia wtyczki znajdują się w `%LOCALAPPDATA%\Knowledge-Capsule-Plugin`. Kto uzyska dostęp do profilu i klucza, może odczytać dane. Po usunięciu klucza lub danych witryny możesz stracić dostęp do notatek. Zwykła karta trzyma rozmowy w pamięci. Archiwum, indeks, stary plik metadanych oraz eksporty mogą zawierać jawne dane. Kopia rozmów nie zastępuje eksportu notatek.
 
-Rozmowy, kopie, eksporty, ustawienia, manifesty archiwum i logi pozostają prywatne. Diagnostyka przygotowuje osobny raport z zamaskowanymi identyfikatorami. Lokalny manifest SHA-256 służy do prywatnego porównywania plików. Demo zawiera wyłącznie fikcyjne rozmowy i notatki. Odnośniki klikane przez użytkownika mogą otworzyć strony zewnętrzne. Instalacja zależności lub pobieranie wydania może wymagać sieci.
+Samodzielny HTML przetwarza wskazane pliki w przeglądarce. Demo zawiera fikcyjne rozmowy. Nie udostępniaj adresów sesji, ustawień, eksportów, oryginałów JSON ani logów. Mogą zawierać treści rozmów, ścieżki, informacje o modelach i zapisane rozumowanie. Instalacja, strona projektu i odnośniki zewnętrzne mogą korzystać z sieci.
 
 ## English
 
-Conversations and backups stay on the device. The plugin opens configured folders after you grant access. It stores its SQLite index, annotations, settings and backups locally. Its browser service binds to loopback and checks consent. Backups require an explicit user action.
+After folder approval, plugin 1.1.0 reads chats and archives and updates a local SQLite index. The tool returns a status to the model. Data reaches the browser over 127.0.0.1. Once delivery is confirmed, a normal tab works independently. Management can access approved folders for up to 10 minutes. Backups require a click. Revoking consent does not erase data already transferred, backups or exports. Close all tabs after use.
 
-The standalone reader uses only files you pick in the browser. Browser storage can retain annotations and display settings. Downloading original JSON can include the complete conversation, model fields, metadata and saved reasoning. The LM Studio opening tool returns a status and does not send chat content to the model.
+Plugin metadata, including notes, is stored in the browser profile using IndexedDB. Records use AES-GCM. The key for each archive location and plugin settings live under `%LOCALAPPDATA%\Knowledge-Capsule-Plugin`. Someone with access to the profile and key can read the data. Losing either the key or site storage may make notes unavailable. A regular tab holds conversations in memory. Archives, the index, old metadata and exports may contain plaintext. Export notes separately from chat backups.
 
-Keep conversations, snapshots, exports, settings, archive manifests and logs private. The diagnostic report masks identifiers. Its local SHA-256 manifest is kept separately. The demo contains only fictional chats and notes. Following a hyperlink can reach an external site. Installing dependencies and downloading the release may require a network connection.
+The standalone HTML file processes files you select in your browser. The demo uses fictional chats. Keep session URLs, settings, exports, original JSON and logs private. They can contain messages, paths, model details and saved reasoning. Installation, the project site and external links may use the network.

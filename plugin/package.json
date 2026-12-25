@@ -1,6 +1,6 @@
 {
   "name": "lms-plugin-knowledge-capsule",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Local LM Studio conversation library with manual backups and an offline reader for Windows.",
   "main": "index.js",
   "scripts": {

@@ -1,4 +1,4 @@
-# Weryfikacja paczki wtyczki 1.0.0
+# Weryfikacja paczki wtyczki 1.1.0
 
 Po rozpakowaniu sprawdź SHA-256 ZIP względem oficjalnego `SHA256SUMS.txt`. W CMD w katalogu z `manifest.json` uruchom:
 
@@ -18,4 +18,4 @@ DIAGNOSTYKA-WINDOWS.cmd --history-check "D:\Kapsula\backups" "WYNIKI\NAZWA-ARCHI
 
 W poleceniu podstaw własną ścieżkę i manifest wypisany przez automat. Sprawdzane są wcześniejsze pliki, braki, zmienione skróty i nowe wpisy. Raport ZIP można przekazać do analizy. Manifest z podpisami plików i folder danych zostaw lokalnie.
 
-Zaakceptowana baza przeszła już natywny odbiór na Windows. Instalacja jest opisana w [README.md](README.md).
+Wersja 1.1.0 wymaga jeszcze próby z LM Studio na Windows. Po instalacji otwórz dwie karty, wyszukaj rozmowę i sprawdź zapis notatki w obu. Na fikcyjnych danych sprawdź też ręczne tworzenie kopii i zakończenie zarządzania. Instalacja jest opisana w [README.md](README.md).

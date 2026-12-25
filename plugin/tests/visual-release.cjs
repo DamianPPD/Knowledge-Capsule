@@ -80,8 +80,8 @@ async function main() {
   await openChat(plugin);await openChat(offline);
   assert.match(await plugin.title(), /· 1\.0\.0$/);
   assert.match(await offline.title(), /· 2\.0\.0$/);
-  assert.equal(await plugin.locator('.brand .version').innerText(),'1.0.0');
-  assert.equal(await offline.locator('.brand .version').innerText(),'2.0.0');
+  assert.equal(await plugin.locator('.brand .version').innerText(),'1.1.0');
+  assert.equal(await offline.locator('.brand .version').innerText(),'2.1.0');
   const checks=[];
   for (const [page,mode] of [[plugin,'wtyczka'],[offline,'html']]) {
    await page.locator('.kc-toast-close').evaluateAll(buttons=>buttons.forEach(button=>button.click()));
@@ -184,7 +184,7 @@ async function main() {
   await preview.getByText('Podgląd odtworzonych danych. Oryginalny plik nie jest dostępny.',{exact:true}).waitFor();
   assert.deepEqual(unexpectedDownloads,[]);
   assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
-  await fs.writeFile(path.join(shots,'geometria-2.0.0.json'),JSON.stringify(checks,null,2)+'\n');
+  await fs.writeFile(path.join(shots,'geometria-2.1.0.json'),JSON.stringify(checks,null,2)+'\n');
   console.log('PASS Chromium '+browser.version()+' | '+checks.length+' układy | 6 pobrań o zgodnym SHA-256 | oba interfejsy | /offline = '+hash(served));
  } finally {
   await browser?.close();await service?.close();await fs.rm(temp,{recursive:true,force:true,maxRetries:3});

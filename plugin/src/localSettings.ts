@@ -23,9 +23,33 @@ export class ReaderHost {
  private reader?: {prefs: Preferences;server: Awaited<ReturnType<typeof startReader>>};
  private opening?: Promise<boolean>;
  private configuring = false;
- constructor(private readonly io: Services = services) {}
+ constructor(private readonly io: Services = services,private readonly cards=false) {}
 
- private async open(prefs: Preferences) {
+ lastResult='';
+ private async open(prefs: Preferences,signal?:AbortSignal,manage=false) {
+  if(this.cards && prefs.consent){
+   const paths=await this.io.prepare(prefs.source,prefs.destination);
+   if(signal?.aborted)throw new HttpError(409,'CANCELLED');
+   const session=await this.io.start(paths,{
+    authorize:async()=>{const p=await this.io.load();return !signal?.aborted&&p.consent&&samePaths(p,prefs);},
+    openFolder:this.io.open, mode:manage?'manage':'card'
+   });
+   let timer:ReturnType<typeof setTimeout>|undefined;
+   const cancel=()=>{void session.close()};
+   signal?.addEventListener('abort',cancel,{once:true});
+   try{
+    if(signal?.aborted)throw new HttpError(409,'CANCELLED');
+    await this.io.open(session.url);
+    this.lastResult=await Promise.race([session.done,new Promise<string>(resolve=>{
+     timer=setTimeout(()=>resolve('expired'),manage?600000:120000);
+    })]);
+    return true;
+   }finally{
+    if(timer)clearTimeout(timer);
+    signal?.removeEventListener('abort',cancel);
+    await session.close();
+   }
+  }
   if (!prefs.consent) return false;
   if (this.reader && !samePaths(prefs,this.reader.prefs)) await this.closeReader();
   const current = this.reader ?? {prefs,server:await this.io.start(await this.io.prepare(prefs.source,prefs.destination),{
@@ -38,9 +62,10 @@ export class ReaderHost {
   return true;
  }
 
- runApproved(): Promise<boolean> {
+ runApproved(signal?:AbortSignal,manage=false): Promise<boolean> {
+  if(this.cards&&this.opening)throw new HttpError(409,"BUSY");
   if (this.configuring) throw new HttpError(409,'BUSY');
-  this.opening ??= this.io.load().then(prefs=>this.open(prefs)).finally(()=>{this.opening=undefined;});
+  this.opening ??= this.io.load().then(prefs=>this.open(prefs,signal,manage)).finally(()=>{this.opening=undefined;});
   return this.opening;
  }
 
@@ -90,7 +115,7 @@ export class ReaderHost {
      await this.io.prepare(prefs.source,prefs.destination);
      await this.io.save(prefs);
      let warning = false;
-     try { await this.open(prefs); }
+     try { await this.open(prefs,signal); }
      catch (error) { warning=true; console.error(LOG_LABEL, 'setup',readerErrorCode(error)); }
      res.once('finish',()=>end('finished'));
      json(res,200,{ok:true,warning});
