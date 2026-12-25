@@ -1,0 +1,30 @@
+name: Publish Knowledge Capsule 2.1.0
+on:
+  push:
+    branches: ['release/v2.1.0']
+    paths: ['.github/workflows/publish-2.1.0.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'DamianPPD/Knowledge-Capsule' && github.event.before == 'c7f8aa3a3e0e2fc1a4afb6c94e37d1e2f7803fb5'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the pinned release files and publish v2.1.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: 'c7f8aa3a3e0e2fc1a4afb6c94e37d1e2f7803fb5'
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/tarball/$TARGET" > source.tar.gz
+          mkdir source
+          tar -xzf source.tar.gz -C source --strip-components=1
+          cd source/downloads/2.1.0
+          sha256sum --check SHA256SUMS.txt
+          gh release create v2.1.0 --repo "$GITHUB_REPOSITORY" --target "$TARGET" \
+            --title 'Knowledge Capsule 2.1.0 · LM Studio Plugin 1.1.0' \
+            --notes-file ../../docs/RELEASE-NOTES-v2.1.0.md \
+            Knowledge-Capsule-2.1.0.html Knowledge-Capsule-2.1.0.zip \
+            Knowledge-Capsule-Hub-1.1.0.zip Knowledge-Capsule-Plugin-1.1.0.zip SHA256SUMS.txt
+          gh release view v2.1.0 --repo "$GITHUB_REPOSITORY" --json url,assets,isDraft
